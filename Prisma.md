@@ -30,7 +30,7 @@ With the environment variable set, Prisma will be able to perform queries on the
 
 To read the database schema: run `npx prisma db pull`. The schema will be generated / updated within [`prisma/schema.prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/schema.prisma)
 
-Then run `npx prisma generate` to generate a Prisma Client module (within `/node_modules/.prisma/client`). This will generate TypeScript types from the schema.
+Then run `npx prisma generate` to generate a Prisma Client module (it is generated as a node module within `/node_modules/.prisma/client`). This will generate TypeScript types from the schema.
 
 Example of the `account` type generated from the database schema:
 
