@@ -6,7 +6,7 @@ To register a new user, the **primary email** of the microsoft account must be a
 
 The primary email can be found in the user's [Microsoft Profile](https://account.microsoft.com/profile).
 
-[[/images/ms-profile.png|MS Profile]]
+[[/images/ms-profile.pn|MS Profile]]
 
 However, users may use other email addresses / methods to sign in, such as Gmail or Github, by [Linking Their Microsoft Account](https://support.microsoft.com/en-us/account-billing/link-your-google-account-and-microsoft-account-2b0fcee7-34b5-e607-a284-6be5bc9e7899).
 
