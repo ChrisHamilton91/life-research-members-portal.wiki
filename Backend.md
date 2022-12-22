@@ -52,6 +52,33 @@ Notes:
 
 # Prisma
 
+[Prisma](https://www.prisma.io/) is an Object Relation Mapping (ORM). It is capable of automatically reading the SQL database schema and converting it into a TypeScript schema. It also provides a convenient way to communicate with the database using TypeScript.
+
+The first step to using Prisma is to create a [schema file](https://www.prisma.io/docs/concepts/components/prisma-schema). The file for this application is located here: [`prisma/schema.prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/schema.prisma).
+
+In this file we provide the database connection string by reading from an environment variable:
+
+```prisma
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+```
+
+This environment variable needs to be set on the production machine.
+
+When working locally, we can add a file named `.env` to the root directory to simulate environment variables. Environment variables declared in this file are automatically made available to Prisma. Declare an environment variable using a key-value pair separated by `=`.
+
+Example `.env` file:
+```.env
+DATABASE_URL="sqlserver://life-server.database.windows.net:1433;database=life-database;user=<username>;password=<password>;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;"
+```
+
+With the environment variable set, Prisma will be able to perform queries on the database.
+
+To read the database schema: run `npx prisma db pull`. The schema will be generated / updated within [`prisma/schema.prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/schema.prisma)
+
+Then run `npx prisma generate` to generate a Prisma Client module (within `/node_modules/.prisma/client`). This will generate TypeScript types from the schema, as well as provide an interface for performing database queries.
 # Request Parameters
 
 # Response Type
