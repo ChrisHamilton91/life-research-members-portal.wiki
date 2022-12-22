@@ -22,13 +22,13 @@ The frontend can then make HTTP requests to these URLs.
 
 To avoid hardcoding these URLs in multiple places, they are housed in an object at [`src/routing/api-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/routing/api-routes.ts). **This object needs to be updated if file names are modified or added within `src/pages/api`**
 
-**These API routes were designed with a small database in mind, they do not have limits to the number of rows they return.**
+Here is a table of all API routes, their function, the expected contents of the request body, whether or not the access token needs to be passed in an authorization header, and what users are authorized to call the endpoint:
 
-Here is a table of all API routes, their function, the expected contents of the request body, and what users are authorized to call them:
+Notes:
+- **These API routes were designed with a small database in mind, they do not have limits to the number of rows they return.**
+- Admins are prevented from performing actions that may make their own account inaccessible. This ensures there is always at least one admin account.
 
-Note that admins are prevented from performing actions that may corrupt their own account.
-
-|Name|Route|Function|Expected Body|Needs Auth Header|Authorized Users|
+|Name|Route|Function|Expected Body|Auth Header|Authorized Users|
 |---|---|---|---|---|---|
 |All Members|/api/all-members|Retrieves all active members and their public info|None|No|Any|
 |All Accounts|/api/all-accounts|Retrieves all accounts and all connected data|None|Yes|Admins|
@@ -39,19 +39,20 @@ Note that admins are prevented from performing actions that may corrupt their ow
 |Public Member Info|/api/member/[id]/public|Retrieves public member information given a member id|None|No|Any|
 |Private Member Info|/api/member/[id]/private|Retrieves private member information given a member id|None|Yes|Admins, Account with matching member id|
 |Delete Account|/api/delete-account/[id]|Deletes an account given the account id|None|Yes|Admins with account id NOT matching given id|
-|Update Account Name|/api/update-account/[id]/name|Updates first and last name of an account|{ first_name?: string; last_name?: string }|Yes|Admins|
-|Update Account Email|/api/update-account/[id]/email|Updates email of an account|
-|Update Account Grant Admin|
-|Update Account Register Member|
-|Update Account Delete Member|
-|Update Member Public|
-|Update Member Private|
-|Update Member Insight|
-|Update Keyword|
-|Register Keyword|
-|All Keywords|
-|All Faculties|
-|All Member Types|
+|Update Account Name|/api/update-account/[id]/name|Updates first and last name of an account given the account id|{ first_name?: string; last_name?: string }|Yes|Admins|
+|Update Account Email|/api/update-account/[id]/email|Updates email of an account given the account id|{ login_email: string }|Yes|Admins with account id NOT matching given id|
+|Update Account Grant Admin|/api/update-account/[id]/grant-admin|Grants admin privileges to an account given the account id|None|Yes|Admins|
+|Update Account Remove Admin|/api/update-account/[id]/remove-admin|Removes admin privileges of an account given the account id|None|Yes|Admins with account id NOT matching given id|
+|Update Account Register Member|/api/update-account/[id]/register-member|Registers this account as a member (creates entry in member table and assigns member id)|None|Yes|Admins, Accounts with matching account id|
+|Update Account Delete Member|/api/update-account/[id]/delete-member|Deletes an account's information from the member table given an account id|None|Yes|Admins|
+|Update Member Public|/api/update-member/[id]/public|Updates a member's public information given a member id|{first_name?: string; last_name?: string; about_me_en: string; about_me_fr: string; faculty_id?: number \| null; type_id?: number \| null; work_email?: string; work_phone?: string; website_link?: string; twitter_link?: string; linkedin_link?: string; cv_link?: string; facebook_link?: string; tiktok_link?: string; deleteProblems?: number[]; addProblems?: {name_en: string \| null; name_fr: string \| null;}[]; deleteKeywords?: number[]; addKeywords?: number[];}|Yes|Admins, Account with matching member id|
+|Update Member Private|/api/update-member/[id]/private|Updates a member's private information given a member id|{ address?: string; city?: string; province?: string; country?: string; postal_code?: string; mobile_phone?: string; date_joined?: string \| null; activate?: boolean; deactivate?: boolean;}|Yes|Admins, Account with matching member id|
+|Update Member Insight|/api/update-member/[id]/insight|Updates a member's insight information given a member id|{interview_date?: string \| null; about_member?: string; about_promotions?: string; dream?: string; how_can_we_help?: string; admin_notes?: string; other_notes?: string;}|Yes|Admins, Account with matching member id|
+|Update Keyword|/api/update-keyword/[id]|Updates a keyword given a keyword id|{name_en: string \| null; name_fr: string \| null;}|Yes|Admins, Members|
+|Register Keyword|/api/register-keyword|Registers a new keyword|{ name_en: string; name_fr: string }|Yes|Admins, Members|
+|All Keywords|/api/all-keywords|Gets all keywords|None|No|Any|
+|All Faculties|/api/all-faculties|Gets all faculties|None|No|Any|
+|All Member Types|/api/all-member-types|Gets all member types|None|No|Any|
 
 # Routes
 
