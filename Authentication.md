@@ -1,6 +1,6 @@
 # Overview
 
-This application supports signing in using a **Microsoft Account only**. This means users need to [Register a Microsoft Account](https://account.microsoft.com/account/Account) if they do not have one.
+This application supports signing in using a **Microsoft Account only**. This means users need to [Register a Microsoft Account](https://login.live.com/) if they do not have one.
 
 To register a new user, the **primary email** of the microsoft account must be added to the database.
 
@@ -12,7 +12,7 @@ However, users may use other email addresses / methods to sign in, such as Gmail
 
 If the user signs in and their account is not registered, an error notification will appear. This notification contains their **primary email** which can be used for troubleshooting.
 
-[[/images/not-registered.png|Not Registered]]
+[[/images/not-registered-1.png|Not Registered]]
 
 # Design
 
@@ -45,7 +45,7 @@ The authorization flow is as follows:
 
 **Pros**
 - Easy to implement
-- Defers a lot of work to Microsoft servers
+- Defers work to Microsoft servers
 - Application never sees passwords
 
 **Cons**
@@ -97,7 +97,7 @@ This allows emails from other tenants to sign in (ex. uottawa.ca, outlook.com).
 
 After registering, note the `Application (client) ID` of the registered application. It is added to the frontend configuration to allow users to sign in.
 
-# Frontend (MSAL)
+# Frontend
 
 The frontend uses [Microsoft Authentication Library (MSAL) for React](https://learn.microsoft.com/en-us/azure/active-directory/develop/single-page-app-quickstart?pivots=devlang-react) to handle signing in users and managing tokens. Click the link to see the Microsoft documentation.
 
