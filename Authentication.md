@@ -99,9 +99,9 @@ The frontend uses [Microsoft Authentication Library (MSAL) for React](https://le
 
 The `npm` package name is [@azure/msal-react](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-react). Click the link to see it's documentation.
 
-The configuration file for MSAL is located at [`auth-config.ts`](../../blob/main/auth-config.ts). This is where the client ID from the Azure Tenant is entered.
+The configuration file for MSAL is located at [`auth-config.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/auth-config.ts). This is where the client ID from the Azure Tenant is entered.
 
-The currently signed in user, as well as the login and logout functions are held in a [React Context](https://reactjs.org/docs/context.html) at [`src/services/context/active-account-ctx.tsx`](../../blob/main/src/services/context/active-account-ctx.tsx)
+The currently signed in user, as well as the login and logout functions are held in a [React Context](https://reactjs.org/docs/context.html) at [`src/services/context/active-account-ctx.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/context/active-account-ctx.tsx)
 
 The active account context returns the following object:
 ```typescript
@@ -127,7 +127,7 @@ MSAL also returns some identity information along with the access token in the f
 
 When making protected HTTP requests from the frontend, an authentication header containing the access token needs to be appended (truncated for brevity):
 
-[`/src/services/use-private-member-info.ts`](../../blob/main/src/services/use-private-member-info.ts)
+[`/src/services/use-private-member-info.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/use-private-member-info.ts)
 ```typescript
 async function fetchMember(id: number) {
       const authHeader = await getAuthHeader();
@@ -137,7 +137,7 @@ async function fetchMember(id: number) {
   }
 ```
 
-[`/src/services/headers/auth-header.ts`](../../blob/main/src/services/headers/auth-header.ts)
+[`/src/services/headers/auth-header.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/headers/auth-header.ts)
 ```typescript
 export default async function getAuthHeader() {
   const accessToken = await getAccessToken();
@@ -147,7 +147,7 @@ export default async function getAuthHeader() {
 
 # Backend
 
-The utility function [`getAccountFromRequest(req, res)`](../../blob/main/src/utils/api/get-account-from-request.ts) is used by the backend to:
+The utility function [`getAccountFromRequest(req, res)`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/utils/api/get-account-from-request.ts) is used by the backend to:
 1. Extract the access token from the request header.
 2. Get the user's email and Microsoft ID from the Microsoft Graph API.
 3. Get the user's data / permissions from the database and return it.
@@ -156,7 +156,7 @@ The function will also send the appropriate HTTP response if an error is encount
 
 Here's an example of a protected backend endpoint, retrieving private member data (truncated for brevity):
 
-[`/src/pages/api/member/[id]/private.ts`](../../blob/main/src/pages/api/member/[id]/private.ts)
+[`/src/pages/api/member/[id]/private.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/member/[id]/private.ts)
 ```typescript
 export default async function handler(
   req: NextApiRequest,
