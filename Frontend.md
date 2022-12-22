@@ -1,1 +1,5 @@
-.
+# Pages
+
+# Routes
+
+# Components
