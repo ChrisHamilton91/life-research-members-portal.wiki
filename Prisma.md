@@ -203,8 +203,10 @@ That's the type we want, but we definitely don't want to write the whole thing o
 export type AccountDBRes = Awaited<ReturnType<typeof getAccountById>>;
 ```
 
-There is one caveat: the `Date` type is converted to a `string` when sent from backend to frontend. This is because the data is stringified to be sent over an HTTP response, which converts the Date object to an ISO string like "2022-12-22T00:00:00.000Z". There are 2 options to handle this:
-1. Convert every date string to a `Date` when received in the frontend.
+There is one caveat: the `Date` type is converted to a `string` when sent from backend to frontend. This is because Prisma implicitly converts the `Date` SQL type to a JavaScript `Date` object. Then the data is stringified to be sent over an HTTP response, which converts the Date object to an ISO string like "2022-12-22T00:00:00.000Z".
+
+So we have a mismatch between the type we defined and what the frontend actually gets. There are 2 options to handle this:
+1. Convert every date string to a `Date` object when received in the frontend.
 2. Modify the return type to change all `Date` types to `string`.
 
 Option 2 was used to solve this, since most dates will just be output to HTML as strings anyway. The property types can be overwritten by using the `Omit` utility type and an intersection `&`. `NonNullable` is also necessary as this does not apply when the return value is `null`.
