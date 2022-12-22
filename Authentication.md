@@ -46,6 +46,7 @@ The authorization flow is as follows:
 
 **Cons**
 - Increased response time due to additional HTTP requests
+- Microsoft account is required
 - Reliance on Microsoft servers
 
 # Database
