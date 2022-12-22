@@ -50,7 +50,7 @@ export type account = {
 
 See docs on [Prisma's Query Language](https://www.prisma.io/docs/concepts/components/prisma-client/crud)
 
-Prisma also provides an interface for making typed database queries from our backend Node.js server. We just need to instantiate and export the client:
+Prisma provides an interface for making type-safe database queries from our backend Node.js server. We just need to instantiate and export the client:
 
 [`prisma/prisma-client.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/prisma-client.ts)
 ```typescript
@@ -169,7 +169,7 @@ Here is what the returned object looks like:
 
 But now the issue is: we will be using this object in the frontend, we want the object's type defined somewhere. 
 
-Prisma & Typescript are able to calculate the return type based on the database schema and the input paramaters. You can see this via Intellisense by hovering over the function in an IDE like VS Code.
+Prisma & Typescript are able to calculate the return type based on the database schema and the input parameters. You can see this via Intellisense by hovering over the function in an IDE like VS Code.
 
 We see something like:
 ```typescript
@@ -203,7 +203,7 @@ That's the type we want, but we definitely don't want to write the whole thing o
 export type AccountDBRes = Awaited<ReturnType<typeof getAccountById>>;
 ```
 
-There is one caveat: the `Date` type is converted to a `string` when sent from backend to frontend. This is because Prisma implicitly converts the `Date` SQL type to a JavaScript `Date` object. Then the data is stringified to be sent over an HTTP response, which converts the Date object to an ISO string like "2022-12-22T00:00:00.000Z".
+There is one caveat: the `Date` type is converted to a `string` when sent from backend to frontend. This is because Prisma implicitly converts the `Date` SQL type to a JavaScript `Date` object 👎. Then the data is stringified to be sent over an HTTP response, which converts the Date object to an ISO string like "2022-12-22T00:00:00.000Z".
 
 So we have a mismatch between the type we defined and what the frontend actually gets. There are 2 options to handle this:
 1. Convert every date string to a `Date` object when received in the frontend.
@@ -225,3 +225,142 @@ Now the frontend can safely use this object type. Intellisense will provide auto
 
 # Helper Objects
 
+This section describes the purpose of [`prisma/helpers.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/helpers.ts)
+
+There are many cases where we want Prisma to include many properties and relationships. If we write all of these out in every API endpoint, then refactoring the database schema in the event of a change will take a long time. This is solved by creating helper objects which list common properties and relationships we want to select or include.
+
+For example, to select only public data for a member, the Prisma query looks like:
+
+```typescript
+function getPublicMemberInfo(id: number) {
+  return db.member.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      account: { select: { first_name: true, last_name: true } },
+      is_active: true,
+      about_me_en: true,
+      about_me_fr: true,
+      work_email: true,
+      work_phone: true,
+      website_link: true,
+      twitter_link: true,
+      linkedin_link: true,
+      cv_link: true,
+      facebook_link: true,
+      tiktok_link: true,
+      faculty: true,
+      problem: true,
+      member_type: true,
+      has_keyword: { select: { keyword: true } },
+    },
+  });
+}
+```
+
+We can extract the `select` object to cut down on refactoring work:
+
+```typescript
+const selectPublicMemberInfo = {
+  id: true,
+  account: { select: { first_name: true, last_name: true } },
+  is_active: true,
+  about_me_en: true,
+  about_me_fr: true,
+  work_email: true,
+  work_phone: true,
+  website_link: true,
+  twitter_link: true,
+  linkedin_link: true,
+  cv_link: true,
+  facebook_link: true,
+  tiktok_link: true,
+  faculty: true,
+  problem: true,
+  member_type: true,
+  has_keyword: { select: { keyword: true } },
+} as const;
+```
+
+But we lose something important by doing this: [Excess Property Checking](https://dev.to/this-is-learning/understanding-excess-property-checking-in-typescript-ook)
+
+Before extracting the object, adding an excess property to the `select` object would cause TypeScript to raise an error:
+
+```typescript
+function getPublicMemberInfo(id: number) {
+  return db.member.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      foo: "bar", // Error: 
+    },
+  });
+}
+
+// Error Type '{ id: true; foo: string; }' is not assignable to type 'memberSelect'.
+//   Object literal may only specify known properties, and 'foo' does not exist in type 'memberSelect'.
+```
+
+This is an important catch since **excess properties result in Prisma runtime errors**. It's common that a property name will be deleted or have its name change, we want to be able to locate all areas that need to be refactored at compile time.
+
+But excess property checking is only done when the object is first instantiated. 
+
+We can achieve the type check by typing the object correctly: 
+```typescript
+const selectPublicMemberInfo: Prisma.memberSelect = {
+  id: true,
+  foo: 'bar', // Error 😃 
+} as const;
+```
+
+But this actually breaks the return type of the query:
+```typescript
+const selectPublicMemberInfo: Prisma.memberSelect = {
+  id: true,
+  account: { select: { first_name: true, last_name: true } },
+} as const;
+
+// Return type is {} | null 😡 
+function getPublicMemberInfo(id: number) {
+  return db.member.findUnique({
+    where: { id },
+    select: selectPublicMemberInfo,
+  });
+}
+```
+
+This is because Prisma relies on the exact values of the key-value pairs within the object to calculate the return type. So we need to let Typescript *infer* the type when we create the object.
+
+To try to avoid runtime errors from excess properties, we create an extra check for TypeScript to perform. This utility type was modified from [this stackoverflow answer](https://stackoverflow.com/a/54775885/12914833)
+
+```typescript
+type CheckKeysAreValid<T, ValidProps> = Exclude<keyof T, keyof ValidProps> extends never
+  ? T
+  : "Invalid keys" | Exclude<keyof T, keyof ValidProps>;
+```
+
+What this type does is check if `T` has any excess properties compared to `ValidProps`.
+If there are no excess properties, resolve to `T`.
+Else resolve to a string.
+The `Exclude<keyof T, keyof ValidProps>` at the very end results in the excess properties being output to the error message as well.
+
+The trick is to make a second variable which we type as `CheckKeysAreValid<typeof myObject, ValidProps>`.
+Then we attempt to assign `myObject` to it.
+If there are excess properties, we will be attempting to assign an object to a string so we get an error.
+If there are no excess properties, the two variables will have the same type, so no error.
+
+```typescript
+const _selectPublicMemberInfo = {
+  id: true,
+  foo: "bar",
+} as const;
+
+export const selectPublicMemberInfo: CheckKeysAreValid< // const selectPublicMemberInfo: "foo" | "Invalid keys"
+  typeof _selectPublicMemberInfo,
+  Prisma.memberSelect
+> = _selectPublicMemberInfo;
+
+// Error: Type '{ readonly id: true; readonly foo: "bar"; }' is not assignable to type '"foo" | "Invalid keys"'.
+```
+
+In this way we get excess property checking and still maintain the return type of our query 🎉 🎉 
