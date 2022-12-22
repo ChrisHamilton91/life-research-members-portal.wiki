@@ -340,13 +340,19 @@ type CheckKeysAreValid<T, ValidProps> = Exclude<keyof T, keyof ValidProps> exten
 ```
 
 What this type does is check if `T` has any excess properties compared to `ValidProps`.
+
 If there are no excess properties, resolve to `T`.
+
 Else resolve to a string.
+
 The `Exclude<keyof T, keyof ValidProps>` at the very end results in the excess properties being output to the error message as well.
 
 The trick is to make a second variable which we type as `CheckKeysAreValid<typeof myObject, ValidProps>`.
+
 Then we attempt to assign `myObject` to it.
+
 If there are excess properties, we will be attempting to assign an object to a string so we get an error.
+
 If there are no excess properties, the two variables will have the same type, so no error.
 
 ```typescript
