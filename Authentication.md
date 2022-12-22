@@ -1,6 +1,6 @@
 # Overview
 
-This application supports signing in using a **Microsoft Account only**. This means users need to [Register a Microsoft Account](https://account.microsoft.com/account/Account) if they do not have one.
+This application supports signing in using a **Microsoft Account only**. This means users need to [Register a Microsoft Account](https://login.live.com/) if they do not have one.
 
 To register a new user, the **primary email** of the microsoft account must be added to the database.
 
