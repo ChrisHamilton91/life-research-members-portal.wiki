@@ -79,7 +79,9 @@ This function creates an `account` entry in the `account` table and returns the 
 
 Notice how we can also create an entry in the `member` table. Prisma knows `member` has a foreign key pointing to an `account` id so it allows this operation, populating the foreign key with the new id that was just created.
 
-We can also pick and choose what properties to return using the `select` and `include` properties. We can even include properties from connected tables. Prisma will automatically generate nested JavaScript objects to represent the relationships.
+# Typing the Return Value 
+
+We can create complex return types by picking what properties to return using the `select` and `include` properties. We can even include properties from connected tables. Prisma will automatically generate nested JavaScript objects to represent the relationships.
 
 For example:
 
