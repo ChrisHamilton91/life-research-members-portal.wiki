@@ -2,13 +2,15 @@
 
 This application supports signing in using a **Microsoft Account only**. This means users need to [Register a Microsoft Account](https://account.microsoft.com/account/Account) if they do not have one.
 
-The **Primary Email** of the Microsoft account must be registered in the database for users to authenticate successfully. 
+To register a new user, the **primary email** of the microsoft account must be added to the database.
 
 The primary email can be found in the user's [Microsoft Profile](https://account.microsoft.com/profile).
 
-[[/images/ms-profile|MS Profile]]
+[[/images/ms-profile.png|MS Profile]]
 
 However, users may use other email addresses / methods to sign in, such as Gmail or Github, by [Linking Their Microsoft Account](https://support.microsoft.com/en-us/account-billing/link-your-google-account-and-microsoft-account-2b0fcee7-34b5-e607-a284-6be5bc9e7899)
+
+# Design
 
 The authentication protocol used is [OAuth 2.0](https://oauth.net/2/).
 
@@ -37,15 +39,40 @@ The authorization flow is as follows:
 
 [[/images/system-diagram.jpg|System Diagram]]
 
+**Pros**
+- Easy to implement
+- Defers a lot of work to Microsoft servers
+- Application never sees passwords
+
+**Cons**
+- Increased response time due to additional HTTP requests
+- Reliance on Microsoft servers
+
+# Database
+
+The database schema contains a single table related to authentication: `account`.
+
+It has the following structure:
+
+```sql
+[id] [int] NOT NULL, /* Primary Key, Auto Incrementing */
+[login_email] [nvarchar](255) NOT NULL, /* Unique Constraint */
+[microsoft_id] [nvarchar](255) NULL,
+[first_name] [nvarchar](255) NOT NULL,
+[last_name] [nvarchar](255) NOT NULL,
+[is_admin] [bit] NOT NULL, /* Default 0 */
+[last_login] [date] NULL,
+```
+
+Adding a `first_name`, `last_name`, and `login_email` to this table is all that's needed to register a new account.
+
 # Azure Tenant
 
 The application uses an [Azure Active Directory](https://learn.microsoft.com/bs-latn-ba/azure/active-directory/fundamentals/active-directory-whatis) Tenant to allow users to sign in using a Microsoft account.
 
 To manage the tenant, or create your own, log in to the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal) and select `Azure Active Directory`.
 
-The application must be registered under `App Registrations`. 
-
-In this case it should be registered as a Single Page Application (SPA). 
+The application must be registered under `App Registrations`. In this case it should be registered as a Single Page Application (SPA). 
 
 All options can be left as default except for:
 
@@ -63,7 +90,7 @@ These denote what URLs are allowed to be redirected from the MS authentication s
 
 This allows emails from other tenants to sign in (ex. uottawa.ca, outlook.com).
 
-After registering the application, we only need the `Application (client) ID` in order to allow users to sign in.
+After registering, note the `Application (client) ID` of the registered application. It is added to the frontend configuration to allow users to sign in.
 
 # Frontend (MSAL)
 
@@ -93,7 +120,7 @@ To get the context within any React component ([destructuring](https://developer
 const { localAccount, loading, login } = useContext(ActiveAccountCtx);
 ```
 
-This context will fetch the user's information from the database when the application first loads, provided an access token exists in storage. Otherwise `localAccount` will remain `null` and `loading` will be set to `false`. Redirecting to / from the authentication server reloads the application, triggering this mechanism.
+This context will fetch the user's information from the database when the application first loads, provided an access token exists in storage. Otherwise `localAccount` will remain `null` and `loading` will be set to `false`. Redirecting to & from the authentication server reloads the application, triggering this mechanism.
 
 MSAL also returns some identity information along with the access token in the form of an identity token. However, this information cannot be trusted as the client could easily modify it. Only the access token can be trusted as it is signed by a private key.
 
@@ -142,7 +169,8 @@ export default async function handler(
     // Must be an admin or own the member account
     const authorized =
       currentAccount.is_admin || (currentAccount.member && currentAccount.member.id === id);
-
+    
+    // Not Authorized 😡 Respond with 401, don't forget to return!
     if (!authorized)
       return res
         .status(401)
@@ -159,21 +187,3 @@ export default async function handler(
 2. The user has changed their primary email address, so the ID will match but the email will not.
  
 On matching either an email **OR** an id, the function checks to ensure that **BOTH** the ID and email match. If one is mismatched, it will be updated in the database.
-
-# Database
-
-The database schema contains a single table related to authentication: `account`.
-
-It has the following structure:
-
-```sql
-[id] [int] NOT NULL, /* Primary Key, Auto Incrementing */
-[login_email] [nvarchar](255) NOT NULL, /* Unique Constraint */
-[microsoft_id] [nvarchar](255) NULL,
-[first_name] [nvarchar](255) NOT NULL,
-[last_name] [nvarchar](255) NOT NULL,
-[is_admin] [bit] NOT NULL, /* Default 0 */
-[last_login] [date] NULL,
-```
-
-Adding a `first_name`, `last_name`, and `login_email` to this table is all that's needed to register a new account.
