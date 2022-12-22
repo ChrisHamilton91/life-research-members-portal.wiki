@@ -173,7 +173,7 @@ Prisma & Typescript are able to calculate the return type based on the database 
 
 We see something like:
 ```typescript
-const account: (account & {
+(account & {
     member: (member & {
         current_partnership: (current_partnership & {
             organization: organization;
