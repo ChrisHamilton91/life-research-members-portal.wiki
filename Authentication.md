@@ -183,7 +183,7 @@ export default async function handler(
 }
 ```
 
-`getAccountFromRequest` will return the first user in the database that matches the ID **OR** email returned by the MS Graph API. This is because of two cases:
+`getAccountFromRequest` will return the first user in the database that matches the ID **OR** email returned by the MS Graph API. This is because of two possible cases:
 1. The admin has just registered this account, so the ID is not present in the database.
 2. The user has changed their primary email address, so the ID will match but the email will not.
  
