@@ -1,6 +1,14 @@
 # Overview
 
-This application supports signing in using a **Microsoft account only**.
+This application supports signing in using a **Microsoft Account only**. This means users need to [Register a Microsoft Account](https://account.microsoft.com/account/Account) if they do not have one.
+
+The **Primary Email** of the Microsoft account must be registered in the database for users to authenticate successfully. 
+
+The primary email can be found in the user's [Microsoft Profile](https://account.microsoft.com/profile).
+
+[[/images/ms-profile|MS Profile]]
+
+However, users may use other email addresses / methods to sign in, such as Gmail or Github, by [Linking Their Microsoft Account](https://support.microsoft.com/en-us/account-billing/link-your-google-account-and-microsoft-account-2b0fcee7-34b5-e607-a284-6be5bc9e7899)
 
 The authentication protocol used is [OAuth 2.0](https://oauth.net/2/).
 
@@ -27,7 +35,7 @@ The authorization flow is as follows:
 
 **System Diagram**
 
-![System Diagram](/images/system-diagram.jpg)
+[[/images/system-diagram.jpg|System Diagram]]
 
 # Azure Tenant
 
@@ -68,7 +76,7 @@ The configuration file for MSAL is located at [`auth-config.ts`](../../blob/main
 The currently signed in user, as well as the login and logout functions are held in a [React Context](https://reactjs.org/docs/context.html) at [`src/services/context/active-account-ctx.tsx`](../../blob/main/src/services/context/active-account-ctx.tsx)
 
 The active account context returns the following object:
-```js
+```typescript
 {
   localAccount: AccountInfo | null; // User's information
   loading: boolean;  // Indicates initial loading
@@ -81,14 +89,91 @@ The active account context returns the following object:
 ```
 
 To get the context within any React component ([destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment) is used to get specific properties): 
-```js
+```typescript
 const { localAccount, loading, login } = useContext(ActiveAccountCtx);
 ```
 
 This context will fetch the user's information from the database when the application first loads, provided an access token exists in storage. Otherwise `localAccount` will remain `null` and `loading` will be set to `false`. Redirecting to / from the authentication server reloads the application, triggering this mechanism.
 
-Note: MSAL also returns some identity information along with the access token, such as name and email, in the form of an identity token. However, this information cannot be trusted as the client could easily modify it. Only the access token can be trusted as it is signed by a private key.
+MSAL also returns some identity information along with the access token in the form of an identity token. However, this information cannot be trusted as the client could easily modify it. Only the access token can be trusted as it is signed by a private key.
+
+When making protected HTTP requests from the frontend, an authentication header containing the access token needs to be appended (truncated for brevity):
+
+[`/src/services/use-private-member-info.ts`](../../blob/main/src/services/use-private-member-info.ts)
+```typescript
+async function fetchMember(id: number) {
+      const authHeader = await getAuthHeader();
+      if (!authHeader) return;
+      const res = await fetch(ApiRoutes.privateMemberInfo(id), { headers: authHeader });
+      setMember(await res.json());
+  }
+```
+
+[`/src/services/headers/auth-header.ts`](../../blob/main/src/services/headers/auth-header.ts)
+```typescript
+export default async function getAuthHeader() {
+  const accessToken = await getAccessToken();
+  return accessToken ? { authorization: "Bearer " + accessToken } : null;
+}
+```
 
 # Backend
 
+The utility function [`getAccountFromRequest(req, res)`](../../blob/main/src/utils/api/get-account-from-request.ts) is used by the backend to:
+1. Extract the access token from the request header.
+2. Get the user's email and Microsoft ID from the Microsoft Graph API.
+3. Get the user's data / permissions from the database and return it.
+
+The function will also send the appropriate HTTP response if an error is encountered along the way, and will then return `null`.
+
+Here's an example of a protected backend endpoint, retrieving private member data (truncated for brevity):
+
+[`/src/pages/api/member/[id]/private.ts`](../../blob/main/src/pages/api/member/[id]/private.ts)
+```typescript
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse<PrivateMemberDBRes | string>
+) {
+    const id = parseInt(req.query.id);
+
+    const currentAccount = await getAccountFromRequest(req, res);
+    if (!currentAccount) return; // getAccountFromRequest will have already sent the response
+    
+    // Must be an admin or own the member account
+    const authorized =
+      currentAccount.is_admin || (currentAccount.member && currentAccount.member.id === id);
+
+    if (!authorized)
+      return res
+        .status(401)
+        .send("You are not authorized to view this member's private information.");
+    
+    // Authorized 😄 Get data from database
+    const member = await getPrivateMemberInfo(id);
+    return res.status(200).send(member);
+}
+```
+
+`getAccountFromRequest` will return the first user in the database that matches the ID **OR** email returned by the MS Graph API. This is because of two cases:
+1. The admin has just registered this account, so the ID is not present in the database.
+2. The user has changed their primary email address, so the ID will match but the email will not.
+ 
+On matching either an email **OR** an id, the function checks to ensure that **BOTH** the ID and email match. If one is mismatched, it will be updated in the database.
+
 # Database
+
+The database schema contains a single table related to authentication: `account`.
+
+It has the following structure:
+
+```sql
+[id] [int] NOT NULL, /* Primary Key, Auto Incrementing */
+[login_email] [nvarchar](255) NOT NULL, /* Unique Constraint */
+[microsoft_id] [nvarchar](255) NULL,
+[first_name] [nvarchar](255) NOT NULL,
+[last_name] [nvarchar](255) NOT NULL,
+[is_admin] [bit] NOT NULL, /* Default 0 */
+[last_login] [date] NULL,
+```
+
+Adding a `first_name`, `last_name`, and `login_email` to this table is all that's needed to register a new account.
