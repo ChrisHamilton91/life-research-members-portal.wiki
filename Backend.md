@@ -1,18 +1,26 @@
 # Overview
 
+This document relates to the files within [`src/pages/api`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/pages/api) which contain the functions that handle HTTP requests and execute queries on the database.
+
+See [[Prisma|Prisma]] for details on making database queries.
+
+See [[Authentication|Authentication]] for an explanation of `getAccountFromRequest` and details on authorizing users.
+
+# API Endpoints
+
 This is a [Next.js](https://nextjs.org) application, which creates a [Node.js](https://nodejs.org) web server. 
 
 That server will serve the frontend React application to clients, and can also handle HTTP requests using [Next.js API Routes](https://nextjs.org/docs/api-routes/introduction)
-
-# Adding API Endpoints
 
 Next.js  allows creating API endpoints by simply exporting a default function within the [`src/pages/api`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/pages/api) directory.
 
 The endpoint is then created according to the *file name*. 
 
-For example, exporting a default function from `src/pages/api/register-account.tsx` creates an endpoint at `<domain root>/api/register-account` that calls that function with request and response parameters.
+For example, exporting a default function from `src/pages/api/register-account.ts` creates an endpoint at `<domain root>/api/register-account` which calls that function with request and response parameters.
 
-The request body is accessible through `req.body`. Example truncated for brevity:
+The request body is accessible through `req.body`. 
+
+Example (Type-checking and error catching has been truncated for brevity):
 
 [`src/pages/api/register-account.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/register-account.ts)
 ```typescript
