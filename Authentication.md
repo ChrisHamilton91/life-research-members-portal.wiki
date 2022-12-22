@@ -97,7 +97,7 @@ This allows emails from other tenants to sign in (ex. uottawa.ca, outlook.com).
 
 After registering, note the `Application (client) ID` of the registered application. It is added to the frontend configuration to allow users to sign in.
 
-# Frontend (MSAL)
+# Frontend
 
 The frontend uses [Microsoft Authentication Library (MSAL) for React](https://learn.microsoft.com/en-us/azure/active-directory/develop/single-page-app-quickstart?pivots=devlang-react) to handle signing in users and managing tokens. Click the link to see the Microsoft documentation.
 
