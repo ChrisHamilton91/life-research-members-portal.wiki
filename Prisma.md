@@ -1,5 +1,224 @@
 # Overview
 
+[Prisma](https://www.prisma.io/) is an Object Relation Mapping (ORM). It is capable of automatically reading the SQL database schema and converting it into a TypeScript schema. It also provides a convenient way to communicate with the database using TypeScript.
+
+# Generating a schema and client
+
+The first step to using Prisma is to create a [schema file](https://www.prisma.io/docs/concepts/components/prisma-schema). The file for this application is located here: [`prisma/schema.prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/schema.prisma).
+
+In this file we provide the database connection string by reading from an environment variable:
+
+```prisma
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+```
+
+**This environment variable needs to be set on the production machine.**
+
+When working locally, we can add a file named `.env` to the root directory to simulate environment variables. Environment variables declared in this file are automatically made available to Prisma. Declare an environment variable using a key-value pair separated by `=`.
+
+Example `.env` file:
+```.env
+DATABASE_URL="sqlserver://life-server.database.windows.net:1433;database=life-database;user=<username>;password=<password>;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;"
+```
+
+With the environment variable set, Prisma will be able to perform queries on the database.
+
+# Updating the Schema
+
+To read the database schema: run `npx prisma db pull`. The schema will be generated / updated within [`prisma/schema.prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/schema.prisma)
+
+Then run `npx prisma generate` to generate a Prisma Client module (within `/node_modules/.prisma/client`). This will generate TypeScript types from the schema.
+
+Example of the `account` type generated from the database schema:
+
+```typescript
+export type account = {
+  id: number
+  login_email: string
+  microsoft_id: string | null
+  first_name: string
+  last_name: string
+  is_admin: boolean
+  last_login: Date | null
+}
+```
+
+# Making Queries
+
+See docs on [Prisma's Query Language](https://www.prisma.io/docs/concepts/components/prisma-client/crud)
+
+Prisma also provides an interface for making typed database queries. We just need to instantiate and export the client:
+
+[`prisma/prisma-client.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/prisma-client.ts)
+```typescript
+const db = new PrismaClient();
+export default db;
+```
+
+Example of registering an account using Prisma:
+
+[`src/pages/api/register-account.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/register-account.ts)
+```typescript
+function registerAccount(params: RegisterAccountParams) {
+  return db.account.create({
+    data: {
+      login_email: params.login_email.toLocaleLowerCase(),
+      is_admin: params.is_admin,
+      first_name: params.first_name,
+      last_name: params.last_name,
+      member: params.is_member ? { create: { date_joined: new Date() } } : undefined,
+    },
+  });
+}
+```
+
+This function creates an `account` entry in the `account` table and returns the new entry. 
+
+Notice how we can also create an entry in the `member` table. Prisma knows `member` has a foreign key pointing to an `account` id so it allows this operation, populating the foreign key with the new id that was just created.
+
+We can also pick and choose what properties to return using the `select` and `include` properties. We can even include properties from connected tables. Prisma will automatically generate nested JavaScript objects to represent the relationships.
+
+For example:
+
+[`src/pages/api/account/[id].ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
+```typescript
+function getAccountById(id: number) {
+  return db.account.findUnique({
+    where: { id },
+    include: includeAllAccountInfo,
+  });
+}
+```
+
+`includeAllAccountInfo` is an object listing all the properties and relationships we want to include. See `prisma/helpers.ts`(https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/helpers.ts) for its definition. These helper objects are explained later in this document.
+
+Here is what the returned object looks like:
+
+```typescript
+{
+    id: 131,
+    login_email: 'chris-w-hamilton@outlook.com',
+    microsoft_id: '9e481b6a940c09c4',
+    first_name: 'Christopher',
+    last_name: 'Hamilton',
+    is_admin: true,
+    last_login: 2022-12-22T00:00:00.000Z,
+    member: {
+      id: 415,
+      account_id: 131,
+      faculty_id: 3,
+      type_id: 7,
+      work_email: '',
+      work_phone: '',
+      about_me_fr: '',
+      about_me_en: '',
+      website_link: '',
+      twitter_link: '',
+      facebook_link: '',
+      linkedin_link: '',
+      tiktok_link: '',
+      cv_link: '',
+      address: null,
+      city: null,
+      province: null,
+      country: null,
+      postal_code: null,
+      mobile_phone: null,
+      date_joined: 2022-12-22T00:00:00.000Z,
+      is_active: true,
+      last_active: null,
+      faculty: { id: 3, name_en: 'Fac. Engineering', name_fr: 'Fac. Génie' },
+      member_type: { id: 7, name_en: 'Undergrad', name_fr: 'Undergrad' },
+      current_partnership: [],
+      current_promotion_strategy: [],
+      desired_partnership: null,
+      desired_promotion_strategy: [],
+      has_keyword: [
+        {
+          member_id: 415,
+          keyword_id: 45,
+          keyword: { id: 45, name_en: '3D modeling', name_fr: null }
+        },
+        {
+          member_id: 415,
+          keyword_id: 738,
+          keyword: {
+            id: 738,
+            name_en: 'web development',
+            name_fr: 'développement web'
+          }
+        }
+      ],
+      insight: null,
+      problem: [
+        {
+          id: 365,
+          member_id: 415,
+          name_en: 'Problem 1 EN',
+          name_fr: 'Problem 1 FR'
+        }
+      ]
+    }
+  }
+```
+
+But now the issue is: we will be using this object in the frontend, we want the object's type defined somewhere. 
+
+Prisma & Typescript are able to calculate the return type based on the database schema and the input paramaters. You can see this via Intellisense by hovering over the function in an IDE like VS Code.
+
+We see something like:
+```typescript
+const account: (account & {
+    member: (member & {
+        current_partnership: (current_partnership & {
+            organization: organization;
+        })[];
+        current_promotion_strategy: (current_promotion_strategy & {
+            promotion_strategy: promotion_strategy;
+        })[];
+        desired_partnership: desired_partnership | null;
+        desired_promotion_strategy: (desired_promotion_strategy & {
+            promotion_strategy: promotion_strategy;
+        })[];
+        faculty: faculty | null;
+        has_keyword: (has_keyword & {
+            keyword: keyword;
+        })[];
+        insight: insight | null;
+        member_type: member_type | null;
+        problem: problem[];
+    }) | null;
+}) | null
+```
+
+That's the type we want, but we definitely don't want to write the whole thing out. We can use [Typescript Utility Types](https://www.typescriptlang.org/docs/handbook/utility-types.html) to extract the return type from the function.
+
+[`src/pages/api/account/[id].ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
+```typescript
+export type AccountDBRes = Awaited<ReturnType<typeof getAccountById>>;
+```
+
+There is one caveat: the `Date` type is converted to a `string` when sent from backend to frontend. This is because the data is stringified to be sent over an HTTP response, which converts the Date object to an ISO string like "2022-12-22T00:00:00.000Z". There are 2 options to handle this:
+1. Convert every date string to a `Date` when received in the frontend.
+2. Modify the return type to change all `Date` types to `string`.
+
+Option 2 was used to solve this, since most dates will just be output to HTML as strings anyway. The property types can be overwritten by using the `Omit` utility type and an intersection `&`. `NonNullable` is also necessary as this does not apply when the return value is `null`.
+
+[`src/pages/api/account/[id].ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
+```typescript
+export type AccountRes = Omit<NonNullable<AccountDBRes>, "member" | "last_login"> & {
+  member: PrivateMemberRes | null; // Here we're reusing the return type of another endpoint where we performed the same steps
+  last_login: string | null;
+};
+```
+
+Now the frontend can safely use this object type. Intellisense will provide auto-completion and typechecking in realtime.
+
+[[/images/account-res-type.png|AccountRes Type]]
+
 # Updating Schema
 
 # Helper Objects
