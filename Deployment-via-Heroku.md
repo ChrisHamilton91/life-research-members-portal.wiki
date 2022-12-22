@@ -8,8 +8,6 @@ It is very easy to use and most steps are self explanatory.
 
 After logging in, select *New* -> *create new app*. Then input the name and region of the app.
 
-Select the app from the main menu.
-
 Under *Deploy*, you may choose to connect this app to a Github repo and enable automatic deploys.
 
 Under *Settings* -> *Buildpacks* select *Add buildpack* -> *Node.js* this will run `npm install`, `npm build`, and `npm start` to deploy the application.
