@@ -353,7 +353,7 @@ Then we attempt to assign `myObject` to it.
 
 If there are excess properties, we will be attempting to assign an object to a string so we get an error.
 
-If there are no excess properties, the two variables will have the same type, so no error.
+If there are no excess properties, the two variables will have the same type, so no error. That type will also be the *inferred* type of the object, so our return types will still resolve properly.
 
 ```typescript
 const _selectPublicMemberInfo = {
