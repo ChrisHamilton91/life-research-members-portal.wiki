@@ -6,7 +6,7 @@ See [[Prisma|Prisma]] for details on making database queries.
 
 See [[Authentication|Authentication]] for an explanation of `getAccountFromRequest` and details on authorizing users.
 
-# API Endpoints
+# Next.js API Routes
 
 This is a [Next.js](https://nextjs.org) application, which creates a [Node.js](https://nodejs.org) web server. 
 
@@ -16,7 +16,11 @@ Next.js  allows creating API endpoints by simply exporting a default function wi
 
 The endpoint is then created according to the *file name*. 
 
-For example, exporting a default function from `src/pages/api/register-account.ts` creates an endpoint at `<domain root>/api/register-account` which calls that function with request and response parameters.
+For example, exporting a default function from `src/pages/api/register-account.ts` creates an endpoint at `<domain root>/api/register-account` which calls that function with request and response parameters. The frontend can then make HTTP requests to these endpoint URLs.
+
+To avoid hardcoding these URLs in multiple places, they are housed in an object at [`src/routing/api-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/routing/api-routes.ts). **This object needs to be updated if file names are modified, added, or deleted within `src/pages/api`**.
+
+# API Route Examples
 
 The request body is accessible through `req.body`. 
 
@@ -67,10 +71,6 @@ export default async function handler(
     return res.status(200).send(account);
 }
 ```
-
-The frontend can then make HTTP requests to these URLs.
-
-To avoid hardcoding these URLs in multiple places, they are housed in an object at [`src/routing/api-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/routing/api-routes.ts). **This object needs to be updated if file names are modified, added, or deleted within `src/pages/api`**.
 
 # API Reference
 
