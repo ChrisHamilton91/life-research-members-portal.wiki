@@ -29,3 +29,5 @@ If you have enabled automatic deploys, simply push a commit to the connected Git
 Otherwise, you may use the Heroku CLI, or deploy manually under *Deploy* -> *Manual Deploy* -> *Deploy Branch*.
 
 The domain of the app is found under *Settings* -> *Domains* and is `https://<app-name>.herokuapp.com/` by default.
+
+Build history and logs can be found under *Activity*.
