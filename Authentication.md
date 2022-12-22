@@ -6,8 +6,6 @@ The authentication protocol used is [OAuth 2.0](https://oauth.net/2/).
 
 The authorization flow is as follows:
 
-
-
 **Login**
 1. The user indicates they want to login (clicking on the login button).
 2. The application redirects to a Microsoft authentication server and the user enters their credentials.
@@ -26,6 +24,10 @@ The authorization flow is as follows:
 5. The backend receives the user's identity and fetches the user's data from the application's database, which includes their permissions.
 6. The backend checks the user's permissions to verify they have access to this data / functionality (ex. are they an admin or does the private data belong to their account?).
 7. If permissions are verified, the backend performs the necessary functions and / or returns some data (ex. get the private data from the database and return it to the frontend).
+
+**System Diagram**
+
+![System Diagram](/images/system-diagram.jpg)
 
 # Azure Tenant
 
