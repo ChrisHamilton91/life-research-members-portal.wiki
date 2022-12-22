@@ -15,7 +15,7 @@ datasource db {
 }
 ```
 
-**This environment variable needs to be set on the production machine.**
+**The environment variable `DATABASE_URL` needs to be set on the production machine to the database connection string.**
 
 When working locally, we can add a file named `.env` to the root directory to simulate environment variables. Environment variables declared in this file are automatically made available to Prisma. Declare an environment variable using a key-value pair separated by `=`.
 
