@@ -20,19 +20,26 @@ A minimum of two desktop browsers and one mobile browser, for manual testing.
 
 # Hosting Locally
 
-Fork this repo, then clone it onto your own machine.
+1. Fork this repo, then clone it onto your own machine.
 
-In the root directory of the application, run 
+2. In the root directory of the application, run 
 
 `npm i`
 
 to install dependencies.
 
-**To run in development mode (automatic reloads on change):**
+3. Add a file named `.env` to the root directory that contains `DATABASE_URL=<database connection string>`.
+
+Example `.env` file:
+```.env
+DATABASE_URL="sqlserver://life-server.database.windows.net:1433;database=life-database;user=chami033@life-server;password={your_password_here};encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;"
+```
+
+4. To run in development mode (automatic reloads on change):
 
 `npm run dev`
 
-**To test a production build:**
+5. To test a production build:
 
 `npm run build`
 
