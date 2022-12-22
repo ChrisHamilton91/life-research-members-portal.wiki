@@ -49,7 +49,7 @@ Optional: To test a production build:
 
 # Steps to Add a Feature
 
-Some of these steps may not be necessary depending on the feature, and most steps can be done in different orders.
+Some of these steps may not be necessary depending on the feature, and many steps can be done in different orders.
 
 ## Database Modification
 1. Design new database relationships
