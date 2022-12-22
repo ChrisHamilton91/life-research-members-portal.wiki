@@ -10,6 +10,10 @@ The primary email can be found in the user's [Microsoft Profile](https://account
 
 However, users may use other email addresses / methods to sign in, such as Gmail or Github, by [Linking Their Microsoft Account](https://support.microsoft.com/en-us/account-billing/link-your-google-account-and-microsoft-account-2b0fcee7-34b5-e607-a284-6be5bc9e7899).
 
+If the user signs in and their account is not registered, an error notification will appear. This notification contains their **primary email** which can be used for troubleshooting.
+
+[[/images/not-registered.png|Not Registered]]
+
 # Design
 
 The authentication protocol used is [OAuth 2.0](https://oauth.net/2/).
