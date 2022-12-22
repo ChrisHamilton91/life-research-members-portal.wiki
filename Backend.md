@@ -2,21 +2,70 @@
 
 This is a [Next.js](https://nextjs.org) application, which creates a [Node.js](https://nodejs.org) web server. 
 
-That server will serve the frontend React application to clients, and can also execute functions using [Next.js API Routes](https://nextjs.org/docs/api-routes/introduction)
+That server will serve the frontend React application to clients, and can also handle HTTP requests using [Next.js API Routes](https://nextjs.org/docs/api-routes/introduction)
 
-# API
+# Adding API Endpoints
 
-Next.js  allows creating API endpoints by simply exporting a function within the [`src/pages/api`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/pages/api) directory.
+Next.js  allows creating API endpoints by simply exporting a default function within the [`src/pages/api`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/pages/api) directory.
 
 The endpoint is then created according to the *file name*. 
 
-For example, exporting a function from `src/pages/api/register.tsx` creates an endpoint at `<domain root>/api/register`.
+For example, exporting a default function from `src/pages/api/register-account.tsx` creates an endpoint at `<domain root>/api/register-account` that calls that function with request and response parameters.
+
+The request body is accessible through `req.body`. Example truncated for brevity:
+
+[`src/pages/api/register-account.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/register-account.ts)
+```typescript
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse<RegisterAccountRes | string>
+) {
+  const params: RegisterAccountParams = req.body;
+  const { login_email, first_name, last_name, is_admin } = params;
+
+  const currentUser = await getAccountFromRequest(req, res);
+  if (!currentUser) return;
+
+  if (!currentUser.is_admin)
+    return res.status(401).send("You are not authorized to register accounts.");
+
+  const newUser = await registerAccount(params);
+  return res.status(200).send(newUser);
+}
+```
+
+The function `getAccountFromRequest` is explained in [[Authentication|Authentication]]
 
 Parameterized routes can be created using square brackets in the file name. For example exporting a function from `src/pages/api/account/[id].ts` allows calling an endpoint like `<domain root>/api/account/123` where the parameter `id` is `123`.
+
+The parameter can then be accessed using `req.query.<paramName>`. Example truncated for brevity:
+[`src/pages/api/account/[id].ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
+```typescript
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse<AccountDBRes | string>
+) {
+    const id = parseInt(req.query.id);
+
+    const currentAccount = await getAccountFromRequest(req, res);
+    if (!currentAccount) return;
+
+    const authorized = currentAccount.is_admin || currentAccount.id === id;
+    if (!authorized)
+      return res.status(401).send("You are not authorized to view this account information.");
+
+    const account = await getAccountById(id);
+    if (!account) return res.status(400).send("Account not found. ID: " + id);
+
+    return res.status(200).send(account);
+}
+```
 
 The frontend can then make HTTP requests to these URLs.
 
 To avoid hardcoding these URLs in multiple places, they are housed in an object at [`src/routing/api-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/routing/api-routes.ts). **This object needs to be updated if file names are modified, added, or deleted within `src/pages/api`**
+
+# API Reference
 
 Here is a table of all API routes, their function, the expected contents of the request body, whether or not the access token needs to be passed in an authorization header, and what users are authorized to call the endpoint:
 
@@ -49,36 +98,3 @@ Notes:
 |All Keywords|/api/all-keywords|Gets all keywords|None|No|Any|
 |All Faculties|/api/all-faculties|Gets all faculties|None|No|Any|
 |All Member Types|/api/all-member-types|Gets all member types|None|No|Any|
-
-# Prisma
-
-[Prisma](https://www.prisma.io/) is an Object Relation Mapping (ORM). It is capable of automatically reading the SQL database schema and converting it into a TypeScript schema. It also provides a convenient way to communicate with the database using TypeScript.
-
-The first step to using Prisma is to create a [schema file](https://www.prisma.io/docs/concepts/components/prisma-schema). The file for this application is located here: [`prisma/schema.prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/schema.prisma).
-
-In this file we provide the database connection string by reading from an environment variable:
-
-```prisma
-datasource db {
-  provider = "sqlserver"
-  url      = env("DATABASE_URL")
-}
-```
-
-This environment variable needs to be set on the production machine.
-
-When working locally, we can add a file named `.env` to the root directory to simulate environment variables. Environment variables declared in this file are automatically made available to Prisma. Declare an environment variable using a key-value pair separated by `=`.
-
-Example `.env` file:
-```.env
-DATABASE_URL="sqlserver://life-server.database.windows.net:1433;database=life-database;user=<username>;password=<password>;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;"
-```
-
-With the environment variable set, Prisma will be able to perform queries on the database.
-
-To read the database schema: run `npx prisma db pull`. The schema will be generated / updated within [`prisma/schema.prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/schema.prisma)
-
-Then run `npx prisma generate` to generate a Prisma Client module (within `/node_modules/.prisma/client`). This will generate TypeScript types from the schema, as well as provide an interface for performing database queries.
-# Request Parameters
-
-# Response Type
