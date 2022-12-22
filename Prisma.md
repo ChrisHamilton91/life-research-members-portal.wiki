@@ -50,7 +50,7 @@ export type account = {
 
 See docs on [Prisma's Query Language](https://www.prisma.io/docs/concepts/components/prisma-client/crud)
 
-Prisma also provides an interface for making typed database queries. We just need to instantiate and export the client:
+Prisma also provides an interface for making typed database queries from our backend Node.js server. We just need to instantiate and export the client:
 
 [`prisma/prisma-client.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/prisma-client.ts)
 ```typescript
@@ -221,8 +221,5 @@ Now the frontend can safely use this object type. Intellisense will provide auto
 
 [[/images/account-res-type.png|AccountRes Type]]
 
-# Updating Schema
-
 # Helper Objects
 
-# Return Types
