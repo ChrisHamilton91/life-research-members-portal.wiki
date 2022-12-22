@@ -16,9 +16,9 @@ Next.js  allows creating API endpoints by simply exporting a default function wi
 
 The endpoint is then created according to the *file name*. 
 
-For example, exporting a default function from `src/pages/api/register-account.ts` creates an endpoint at `<domain root>/api/register-account` which calls that function with request and response parameters. The frontend can then make HTTP requests to these endpoint URLs.
+For example, exporting a default function from `src/pages/api/register-account.ts` creates an endpoint at `<domain root>/api/register-account` which calls that function when it receives an HTTP request, passing the request and response objects as a parameter.
 
-To avoid hardcoding these URLs in multiple places, they are housed in an object at [`src/routing/api-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/routing/api-routes.ts). **This object needs to be updated if file names are modified, added, or deleted within `src/pages/api`**.
+The frontend will be making calls to these URLs repeatedly, so to avoid hardcoding the URLs in multiple places, they are housed in an object at [`src/routing/api-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/routing/api-routes.ts). **This object needs to be updated if file names are modified, added, or deleted within `src/pages/api`**.
 
 # API Route Examples
 
