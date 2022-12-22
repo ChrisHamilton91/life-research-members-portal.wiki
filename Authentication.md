@@ -79,15 +79,15 @@ All options can be left as default except for:
 
 **Redirect URIs:**
 
-`http://localhost:3000` (for local development)
+- `http://localhost:3000` (for local development)
 
-`<The production URL> ex. https://life-research.herokuapp.com/` (for production)
+- `<The production URL> ex. https://life-research.herokuapp.com/` (for production)
 
 These denote what URLs are allowed to be redirected from the MS authentication server. This is to prevent malicious users from hijacking access tokens.
 
 **Supported account types:**
 
-`Accounts in any organizational directory (Any Azure AD directory - Multitenant) and personal Microsoft accounts`
+- `Accounts in any organizational directory (Any Azure AD directory - Multitenant) and personal Microsoft accounts`
 
 This allows emails from other tenants to sign in (ex. uottawa.ca, outlook.com).
 
@@ -97,7 +97,7 @@ After registering, note the `Application (client) ID` of the registered applicat
 
 The frontend uses [Microsoft Authentication Library (MSAL) for React](https://learn.microsoft.com/en-us/azure/active-directory/develop/single-page-app-quickstart?pivots=devlang-react) to handle signing in users and managing tokens. Click the link to see the Microsoft documentation.
 
-The `npm` package name is [`@azure/msal-react`](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-react). Click the link to see it's documentation.
+The `npm` package name is [@azure/msal-react](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-react). Click the link to see it's documentation.
 
 The configuration file for MSAL is located at [`auth-config.ts`](../../blob/main/auth-config.ts). This is where the client ID from the Azure Tenant is entered.
 
