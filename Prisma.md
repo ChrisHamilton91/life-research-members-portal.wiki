@@ -17,22 +17,24 @@ datasource db {
 
 **The environment variable `DATABASE_URL` needs to be set on the production machine to the database connection string.**
 
+In the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal) you can find the connection string under the SQL database -> connection strings -> JDBC -> JDBC (SQL authentication). Just remove the "jdbc:" prefix and insert the database password.
+
 When working locally, we can add a file named `.env` to the root directory to simulate environment variables. Environment variables declared in this file are automatically made available to Prisma. Declare an environment variable using a key-value pair separated by `=`.
 
 Example `.env` file:
 ```.env
-DATABASE_URL="sqlserver://life-server.database.windows.net:1433;database=life-database;user=<username>;password=<password>;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;"
+DATABASE_URL="sqlserver://life-server.database.windows.net:1433;database=life-database;user=chami033@life-server;password={your_password_here};encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;"
 ```
 
 With the environment variable set, Prisma will be able to perform queries on the database.
 
 # Updating the Schema
 
-To read the database schema: run 
+To read the database schema run 
 
 `npx prisma db pull` 
 
-The schema will be generated / updated within [`prisma/schema.prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/schema.prisma)
+The schema will be generated or updated within [`prisma/schema.prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/schema.prisma)
 
 Then run 
 
