@@ -95,7 +95,7 @@ function getAccountById(id: number) {
 }
 ```
 
-`includeAllAccountInfo` is an object listing all the properties and relationships we want to include. See `prisma/helpers.ts`(https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/helpers.ts) for its definition. These helper objects are explained later in this document.
+`includeAllAccountInfo` is an object listing all the properties and relationships we want to include. See [`prisma/helpers.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/helpers.ts) for its definition. These helper objects are explained later in this document.
 
 Here is what the returned object looks like:
 
