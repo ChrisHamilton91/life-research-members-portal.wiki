@@ -42,8 +42,6 @@ export default async function handler(
 }
 ```
 
-The function `getAccountFromRequest` is explained in [[Authentication|Authentication]]
-
 Parameterized routes can be created using square brackets in the file name. For example exporting a function from `src/pages/api/account/[id].ts` allows calling an endpoint like `<domain root>/api/account/123` where the parameter `id` is `123`.
 
 The parameter can then be accessed using `req.query.<paramName>`. Example truncated for brevity:
@@ -71,7 +69,7 @@ export default async function handler(
 
 The frontend can then make HTTP requests to these URLs.
 
-To avoid hardcoding these URLs in multiple places, they are housed in an object at [`src/routing/api-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/routing/api-routes.ts). **This object needs to be updated if file names are modified, added, or deleted within `src/pages/api`**
+To avoid hardcoding these URLs in multiple places, they are housed in an object at [`src/routing/api-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/routing/api-routes.ts). **This object needs to be updated if file names are modified, added, or deleted within `src/pages/api`**.
 
 # API Reference
 
