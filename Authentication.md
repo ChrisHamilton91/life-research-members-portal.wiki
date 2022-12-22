@@ -45,7 +45,7 @@ The authorization flow is as follows:
 
 **Pros**
 - Easy to implement
-- Defers a lot of work to Microsoft servers
+- Defers work to Microsoft servers
 - Application never sees passwords
 
 **Cons**
