@@ -33,6 +33,6 @@ to install dependencies.
 
 `npm run start`
 
-The app can be found at `localhost:3000` in a web browser either way.
+The app can be found at `http://localhost:3000` in a web browser either way.
 
 # Adding Features
