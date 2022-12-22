@@ -4,10 +4,6 @@ This is a [Next.js](https://nextjs.org) application, which creates a [Node.js](h
 
 That server will serve the frontend React application to clients, and can also execute functions using [Next.js API Routes](https://nextjs.org/docs/api-routes/introduction)
 
-# Prisma
-
-
-
 # API
 
 Next.js  allows creating API endpoints by simply exporting a function within the [`src/pages/api`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/pages/api) directory.
@@ -20,7 +16,7 @@ Parameterized routes can be created using square brackets in the file name. For 
 
 The frontend can then make HTTP requests to these URLs.
 
-To avoid hardcoding these URLs in multiple places, they are housed in an object at [`src/routing/api-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/routing/api-routes.ts). **This object needs to be updated if file names are modified or added within `src/pages/api`**
+To avoid hardcoding these URLs in multiple places, they are housed in an object at [`src/routing/api-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/routing/api-routes.ts). **This object needs to be updated if file names are modified, added, or deleted within `src/pages/api`**
 
 Here is a table of all API routes, their function, the expected contents of the request body, whether or not the access token needs to be passed in an authorization header, and what users are authorized to call the endpoint:
 
@@ -54,7 +50,7 @@ Notes:
 |All Faculties|/api/all-faculties|Gets all faculties|None|No|Any|
 |All Member Types|/api/all-member-types|Gets all member types|None|No|Any|
 
-# Routes
+# Prisma
 
 # Request Parameters
 
