@@ -24,7 +24,7 @@ To avoid hardcoding these URLs in multiple places, they are housed in an object 
 
 The request body is accessible through `req.body`. 
 
-Example (Type-checking and error catching has been truncated for brevity):
+Example (Type-checking and error catching has been removed for brevity):
 
 [`src/pages/api/register-account.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/register-account.ts)
 ```typescript
@@ -48,7 +48,9 @@ export default async function handler(
 
 Parameterized routes can be created using square brackets in the file name. For example exporting a function from `src/pages/api/account/[id].ts` allows calling an endpoint like `<domain root>/api/account/123` where the parameter `id` is `123`.
 
-The parameter can then be accessed using `req.query.<paramName>`. Example truncated for brevity:
+The parameter can then be accessed using `req.query.<paramName>`. 
+
+Example (Type-checking and error catching has been removed for brevity):
 
 [`src/pages/api/account/[id].ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
 ```typescript
