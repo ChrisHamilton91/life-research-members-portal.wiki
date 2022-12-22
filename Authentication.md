@@ -12,7 +12,7 @@ However, users may use other email addresses / methods to sign in, such as Gmail
 
 If the user signs in and their account is not registered, an error notification will appear. This notification contains their **primary email** which can be used for troubleshooting.
 
-[[/images/not-registered.png|Not Registered]]
+[[/images/not-registered-1.png|Not Registered]]
 
 # Design
 
