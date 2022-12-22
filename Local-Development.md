@@ -20,24 +20,17 @@ A minimum of two desktop browsers and one mobile browser, for manual testing.
 
 # Hosting Locally
 
-1\. Fork this repo, then clone it onto your own machine.
-
-2\. In the root directory of the application, run 
-`npm i`
-to install dependencies.
-
-3\. Get the database connection string. In the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal) you can find the connection string under the SQL database -> connection strings -> JDBC -> JDBC (SQL authentication). Just remove the "jdbc:" prefix and insert the database password.
-
-4\. Add a file named `.env` to the root directory that contains `DATABASE_URL=<database connection string>`.
+1. Fork this repo, then clone it onto your own machine.
+2. In the root directory of the application, run `npm i`to install dependencies.
+3. Get the database connection string. In the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal) you can find the connection string under the SQL database -> connection strings -> JDBC -> JDBC (SQL authentication). Just remove the "jdbc:" prefix and insert the database password.
+4. Add a file named `.env` to the root directory that contains `DATABASE_URL=<database connection string>`.
 
 Example `.env` file:
 ```.env
 DATABASE_URL="sqlserver://life-server.database.windows.net:1433;database=life-database;user=chami033@life-server;password={your_password_here};encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;"
 ```
 
-5\. To run in development mode (automatic reloads on change):
-
-`npm run dev`
+5. To run in development mode (automatic reloads on change): `npm run dev`
 
 The app can be found at `http://localhost:3000` in a web browser.
 
