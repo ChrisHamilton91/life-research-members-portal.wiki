@@ -347,15 +347,13 @@ What this type does is check if `T` has any excess properties compared to `Valid
 
 If there are no excess properties, resolve to `T`.
 
-Else resolve to a string.
-
-The `Exclude<keyof T, keyof ValidProps>` at the very end results in the excess properties being output to the error message as well.
+Else resolve to the string "Invalid Keys" Union { All Invalid Keys }. This is so the error message makes some sense.
 
 The trick is to make a second variable which we type as `CheckKeysAreValid<typeof myObject, ValidProps>`.
 
 Then we attempt to assign `myObject` to it.
 
-If there are excess properties, we will be attempting to assign an object to a string so we get an error.
+If there are excess properties, we will be attempting to assign an object to a string union, so we get an error.
 
 If there are no excess properties, the two variables will have the same type, so no error. That type will also be the *inferred* type of the object, so our return types will still resolve properly.
 
