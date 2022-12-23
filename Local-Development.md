@@ -22,7 +22,7 @@ A minimum of two desktop browsers and one mobile browser, for manual testing.
 
 1\. Fork this repo, then clone it onto your own machine.
 
-2\. In the root directory of the application, run `npm i`to install dependencies.
+2\. In the root directory of the application, run `npm i` to install dependencies.
 
 3\. Get the database connection string. In the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal) you can find the connection string under the SQL database -> connection strings -> JDBC -> JDBC (SQL authentication). Just remove the "jdbc:" prefix and insert the database password.
 
