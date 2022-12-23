@@ -1,6 +1,6 @@
 # Overview
 
-[Prisma](https://www.prisma.io/) is an Object Relation Mapping (ORM). It is capable of automatically reading the SQL database schema and converting it into a TypeScript schema. It also provides an interface to make type-safe database queries using TypeScript.
+[Prisma](https://www.prisma.io/) is an Object Relational Mapper (ORM). It is capable of automatically reading the SQL database schema and converting it into a TypeScript schema. It also provides an interface to make type-safe database queries using TypeScript.
 
 # Generating a Schema
 
