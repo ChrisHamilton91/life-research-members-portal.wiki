@@ -109,7 +109,7 @@ The hook also provides a mechanism to let components know if the data is loading
 
 It also provides a mechanism to overwrite the account in local memory, in the case we have updated the account using another service function, which returned the new value.
 
-And finally it provides a method to re-fetch the account data.
+And finally it provides a function to re-fetch the account data.
 
 The syntax for using the hook is just:
 
