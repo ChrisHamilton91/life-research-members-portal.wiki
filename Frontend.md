@@ -1,7 +1,234 @@
+# Overview
+
+This document relates to all files within the [`src`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src) directory, excluding those covered in [[Backend|Backend]] and [[Authentication|Authentication]]. Please see those sections before reading this one, as some of the concepts discussed are used here.
+
+The [Ant Design](https://ant.design/) UI library was used for some pre-made components.
+
+# Services
+
+This section relates to the files within [`src/services`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/services).
+
+These files contain functions for communicating with the backend. These functions perform HTTP requests, add the correct headers, handle errors, and create notifications. Some functions are wrapped in a [React Hook](https://reactjs.org/docs/hooks-intro.html) for single fetches, like fetching profile data. Some functions are wrapped in a [React Context](https://reactjs.org/docs/context.html) to make data accessible to all components, like the list of all keywords.
+
+The [`src/services/notifications/notifications.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/notifications/notification.ts) file contains a thin wrapper for [Ant Design Messages](https://ant.design/components/message). These are used to notify the user of loading, success, and errors.
+
+
+## Simple service function
+
+Here's an example of the function to register an account:
+
+[`src/services/register-account.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/register-account.ts)
+```typescript
+import type { RegisterAccountParams, RegisterAccountRes } from "../pages/api/register-account";
+import ApiRoutes from "../routing/api-routes";
+import { en } from "./context/language-ctx";
+import getAuthHeader from "./headers/auth-header";
+import { contentTypeJsonHeader } from "./headers/content-type-headers";
+import Notification from "./notifications/notification";
+
+export default async function registerAccount(
+  params: RegisterAccountParams
+): Promise<RegisterAccountRes | null> {
+  const authHeader = await getAuthHeader();
+  if (!authHeader) return null;
+
+  const notification = new Notification();
+  try {
+    notification.loading(en ? "Registering Account..." : "Compte d'enregistrement...");
+    const res = await fetch(ApiRoutes.registerAccount, {
+      method: "PUT",
+      headers: { ...authHeader, ...contentTypeJsonHeader },
+      body: JSON.stringify(params),
+    });
+    if (!res.ok) throw await res.text();
+    notification.success();
+    return await res.json();
+  } catch (e: any) {
+    notification.error(e);
+    return null;
+  }
+}
+```
+
+This function does the following:
+
+- Defines the correct parameter type and return type (imported from the backend file).
+- Gets the authorization header containing the access token
+- Displays a "registering account" notification
+- Makes the HTTP request with the correct method, headers, and stringified body.
+- Checks the return status of the request (`res.ok` means status is 200)
+- If successful: displays a success notification and returns the result
+- If not successful: displays an error notification and returns `null` (`notification.error` also logs the error to the console)
+
+## Service Hook
+
+Here's an example of the hook to retrieve an account profile:
+
+[`src/services/use-account.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/use-account.ts)
+```typescript
+import { useEffect, useState } from "react";
+import ApiRoutes from "../routing/api-routes";
+import getAuthHeader from "./headers/auth-header";
+import type { AccountInfo } from "./_types";
+
+export default function useAccount(id: number) {
+  const [account, setAccount] = useState<AccountInfo | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  async function fetchAccount(id: number) {
+    try {
+      const authHeader = await getAuthHeader();
+      if (!authHeader) return;
+      setLoading(true);
+      const result = await fetch(ApiRoutes.account(id), { headers: authHeader });
+      if (!result.ok) return console.error(await result.text());
+      const account = await result.json();
+      setAccount(account);
+    } catch (e: any) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    fetchAccount(id);
+  }, [id]);
+
+  function refresh() {
+    fetchAccount(id);
+  }
+
+  return { account, setAccount, loading, refresh };
+}
+```
+
+The hook wraps a simple service function, but provides a state variable for React components to use, which will re-render the UI on change. 
+
+The hook also provides a mechanism to let components know if the data is loading. 
+
+It also provides a mechanism to overwrite the account in local memory, in the case we have updated the account using another service function, which returned the new value.
+
+And finally it provides a method to re-fetch the account data.
+
+The syntax for using the hook is just:
+
+```typescript
+const { account, setAccount, loading, refresh } = useAccount(id);
+```
+
+You can see this hook in use in [`src/components/accounts/account-profile.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/components/accounts/account-profile.tsx)
+
+## Service Contexts
+
+[React Contexts](https://reactjs.org/docs/context.html) provide a way to easily cache data and share it between components. This is useful for immediately fetching tables that are not expected to change, such as the list of all faculties, and the list of all member types. 
+
+As this application was designed with a small database in mind, the list of all members, list of all keywords, and the list of all accounts (if the user is an admin) are also fetched and cached on application load, to make the experience faster for the user.
+
+A context is also responsible for managing the current user, as discussed in [[Authentication|Authentication]].
+
+There is also a context that manages the user's preferred language, and stores the value in local storage to ensure it remains the same across sessions. [`src/services/context/language-ctx.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/context/language-ctx.tsx)
+
+Finally there is a context that manages if the user has unsaved changes, and prevents navigation with a save changes prompt. [`src/services/context/save-changes-ctx.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/context/save-changes-ctx.tsx)
+
+Here's the context that fetches the list of faculties [`src/services/context/faculties-ctx.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/context/faculties-ctx.tsx):
+
+First we create the simple service function, no need for loading or success notifications since this will be happening in the background:
+
+```typescript
+async function fetchAllFaculties(): Promise<faculty[]> {
+  try {
+    const res = await fetch(ApiRoutes.allFaculties);
+    if (!res.ok) throw await res.text();
+    return await res.json();
+  } catch (e: any) {
+    new Notification().error(e);
+    return [];
+  }
+}
+```
+
+Then we create a context that defines what data and functions are exposed:
+
+```typescript
+export const FacultiesCtx = createContext<{
+  faculties: faculty[];
+  refresh: () => void;
+}>(null as any);
+```
+
+You can provide a default value instad of `null`, but there's not much point as the default value should never be accessible.
+
+Then we create a provider, which is a React component that will manage the context and provide it to all of it's children.
+
+```typescript
+export const FacultiesCtxProvider: FC<PropsWithChildren> = ({ children }) => {
+  const [faculties, setFaculties] = useState<faculty[]>([]);
+  const { en } = useContext(LanguageCtx);
+
+  async function getFaculties() {
+    setFaculties((await fetchAllFaculties()).sort(en ? enSorter : frSorter));
+  }
+
+  useEffect(() => {
+    getFaculties();
+  }, []);
+
+  useEffect(() => {
+    setFaculties((prev) => [...prev].sort(en ? enSorter : frSorter));
+  }, [en]);
+
+  function refresh() {
+    getFaculties();
+  }
+
+  return <FacultiesCtx.Provider value={{ faculties, refresh }}>{children}</FacultiesCtx.Provider>;
+};
+```
+
+To integrate the context into the application, we simply wrap the entire app in this component. But since there are quite a few contexts, we bundle them into a single component in [`src/services/context/_ctx-bundler.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/context/_ctx-bundler.tsx)
+
+```typescript
+const AllContextProviders: FC<PropsWithChildren> = [
+  ActiveAccountCtxProvider,
+  LanguageCtxProvider,
+  MemberTypesCtxProvider,
+  FacultiesCtxProvider,
+  SaveChangesCtxProvider,
+  AllKeywordsCtxProvider,
+  AllAccountsCtxProvider,
+  AllMembersCtxProvider,
+].reduceRight((Accumulator, Parent) => {
+  const Provider: FC<PropsWithChildren> = ({ children }) => (
+    <Parent>
+      <Accumulator>{children}</Accumulator>
+    </Parent>
+  );
+  return Provider;
+});
+
+export default AllContextProviders;
+```
+
+Now we just need to wrap the entire app with `AllContextProviders`, which is done in [`src/pages/_app.tsx`], the Next.js entrypoint.
+
+```tsx
+        <AllContextProviders>
+          <Navbar />
+          <div className="next-page-container">
+            <Component {...pageProps} />
+          </div>
+        </AllContextProviders>
+```
+
+Now any component can access a context with the following syntax:
+
+```typescript
+const { faculties } = useContext(FacultiesCtx);
+```
+
 # Pages
 
 # Routes
 
 # Components
-
-# Services
