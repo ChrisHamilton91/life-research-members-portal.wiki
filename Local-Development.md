@@ -57,11 +57,11 @@ Some of these steps may not be necessary depending on the feature, and many step
 1. Create the API route by adding a file to `src/pages/api`
 2. Add the API route to `src/routing/api-routes`
 3. Add a function that extracts the relevant data from the database using Prisma
-4. Export the return type of the function or reuse the same return type from another route
+4. Export the return type and parameter types of the function (may be able to reuse the return type of another function)
 5. Export a default function that handles the HTTP request and checks the correct permissions
 
 ## Frontend Service and Interface
-1. Add a service function under `src/services` that calls the new route, handles errors and notifications, and returns the correct type
+1. Add a service function under `src/services` that calls the new route, handles errors and notifications, and has the correct parameter and return type imported from the backend
 2. Add a new frontend page route under `src/pages` with appropriate auth guards if necessary
 3. Add the new route to `src/routing/page-routes`
 4. Add a way to navigate to the new page
