@@ -12,6 +12,8 @@ These relationships also exist, but the design for them is not complete.
 
 The database also contains a table named `legacy` which was used as a staging area for porting data from the other database to this one.
 
+For designing relationships [DrawSQL](https://drawsql.app/) is a good tool, although there is a limit to the number of tables you can draw in the free tier.
+
 # Azure SQL Server
 
 This application is using an SQL Server hosted by Azure. To manage the database, login to the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal) and select *SQL Databases*, there you will see a list of databases you have access to. Clicking on a database will bring you to the management interface.
@@ -23,8 +25,6 @@ The database password is only visible when it is first created, however it can b
 If making a new database, ensure the *Compute and Storage* setting is set to *DTU based purchasing model* -> *basic* to minimize cost.
 
 # Editing The Database (SSMS)
-
-For designing relationships [DrawSQL](https://drawsql.app/) is a good tool, although there is a limit to the number of tables you can draw in the free tier.
 
 You can edit the database using any SQL management tool, [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16) is suggested.
 
