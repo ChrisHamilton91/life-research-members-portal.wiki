@@ -123,7 +123,7 @@ You can see this hook being used in [`src/components/accounts/account-profile.ts
 
 [React Contexts](https://reactjs.org/docs/context.html) provide a way to easily cache data and share it between components. This is useful for immediately fetching tables that are not expected to change, such as the list of all faculties, and the list of all member types. 
 
-As this application was designed with a small database in mind, the list of all members, list of all keywords, and the list of all accounts (if the user is an admin) are also fetched and cached on application load, to make the experience faster for the user.
+As this application was designed with a small database in mind, the list of all members, the list of all keywords, and the list of all accounts (if the user is an admin) are also fetched and cached on application load, to make the experience faster for the user.
 
 A context is also responsible for managing the current user, as discussed in [[Authentication|Authentication]].
 
