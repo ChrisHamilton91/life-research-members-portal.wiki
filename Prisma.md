@@ -216,7 +216,7 @@ We see something like:
 }) | null
 ```
 
-That's the type we want, but we definitely don't want to write the whole thing out. We can use [Typescript Utility Types](https://www.typescriptlang.org/docs/handbook/utility-types.html) to extract the return type from the function.
+That's the type we want, but we definitely don't want to write the whole thing out and have to refactor it when something changes. We can use [Typescript Utility Types](https://www.typescriptlang.org/docs/handbook/utility-types.html) to extract the return type from the function.
 
 [`src/pages/api/account/[id].ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/account/%5Bid%5D.ts)
 ```typescript
