@@ -279,76 +279,83 @@ router.push(PageRoutes.accountProfile(id));
 
 These UI components are located in [`src/components`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components).
 
-Here is a list of each component and it's purpose:
+Here is a list of each component and it's description:
 
 ## [components/](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/)
-|Name|File|Purpose|
+|Name|File|Description|
 |---|---|---|
-|Greeting|greeting.tsx||
-|RegisterAccount|register-accont.tsx||
+|Greeting|greeting.tsx|Displays a greeting message depending on the type of user signed in|
+|RegisterAccount|register-account.tsx|Form for an admin to register a new account|
 
 ## [components/accounts](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/accounts)
-|Name|File|Purpose|
+|Name|File|Description|
 |---|---|---|
-|AccountProfile|account-profile.tsx||
-|AllAccounts|all-accounts.tsx||
-|DeleteAccountButton|delete-account-button||
-|DeleteMemberButton|delete-member-button.tsx||
-|GrantAdminButton|grant-admin-button.tsx||
-|RegisterMemberButton|register-member-button.tsx||
-|RemoveAdminButton|remove-admin-button.tsx||
-|UpdateEmailButton|update-email-button.tsx||
-|UpdateNameButton|update-name-button.tsx||
+|AccountProfile|account-profile.tsx|Allows admins to view and edit an account|
+|AllAccounts|all-accounts.tsx|Table of all accounts|
+|DeleteAccountButton|delete-account-button|Allows deleting an account with a confirmation prompt|
+|DeleteMemberButton|delete-member-button.tsx|Allows deleting member information attached to an account with a confirmation prompt|
+|GrantAdminButton|grant-admin-button.tsx|Allows granting admin status to an account with a confirmation prompt|
+|RegisterMemberButton|register-member-button.tsx|Allows registering an account as a member with a confirmation prompt|
+|RemoveAdminButton|remove-admin-button.tsx|Allows removing admin status from an account with a confirmation prompt|
+|UpdateEmailButton|update-email-button.tsx|Allows opening a modal to edit an account's login email|
+|UpdateNameButton|update-name-button.tsx|Allows opening a modal to edit an account's first and last name|
 
 ## [components/filters](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/filters)
-|Name|File|Purpose|
+These are [Custom Ant Design Form Controls](https://ant.design/components/form/#components-form-demo-customized-form-controls)
+|Name|File|Description|
 |---|---|---|
-|FacultyFilter|faculty-filter.tsx||
-|KeywordFilter|keyword-filter.tsx||
-|MemberNameFilter|member-name-filter.tsx||
-|MemberTypeFilter|member-type-filter.tsx||
+|FacultyFilter|faculty-filter.tsx|Allows selecting a set of faculty ids via a dropdown select|
+|KeywordFilter|keyword-filter.tsx|Allows selecting a set of keyword ids via a dropdown select|
+|MemberNameFilter|member-name-filter.tsx|Allows selecting a set of member ids via a dropdown select|
+|MemberTypeFilter|member-type-filter.tsx|Allows selecting a set of member type ids via a dropdown select|
 
 ## [components/keywords](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/keywords)
-|Name|File|Purpose|
+|Name|File|Description|
 |---|---|---|
-|EditKeywordModal|edit-keyword-modal.tsx||
-|KeywordPreview|keyword-preview.tsx||
-|KeywordSelector|keyword-selector.tsx||
-|KeywordTag|keyword-tag.tsx||
-|NewKeywordModal|new-keyword-modal.tsx||
+|EditKeywordModal|edit-keyword-modal.tsx|Allows editing an existing keyword|
+|KeywordPreview|keyword-preview.tsx|Shows a preview of a keyword's tags|
+|KeywordSelector|keyword-selector.tsx|Allows selecting a single keyword via a dropdown select|
+|KeywordTag|keyword-tag.tsx|Creates a colorful tag given a keyword|
+|NewKeywordModal|new-keyword-modal.tsx|Allows creating a new keyword|
 
 ## [components/link](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/link)
-|Name|File|Purpose|
+|Name|File|Description|
 |---|---|---|
-|FacultyLink|faculty-link.tsx||
-|MemberTypeLink|member-type-link.tsx||
-|SafeLink|safe-link.tsx||
+|FacultyLink|faculty-link.tsx|Given a faculty, creates a clickable link to the members table with this faculty as a filter|
+|MemberTypeLink|member-type-link.tsx|Given a member type, creates a clickable link to the members table with this type as a filter|
+|SafeLink|safe-link.tsx|A link that conditionally navigates, provided the user does not have unsaved changes. Otherwise opens the save changes prompt|
 
 ## [components/loading](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/loading)
-|Name|File|Purpose|
+|Name|File|Description|
 |---|---|---|
-|CardSkeleton|||
-|CenteredSpinner|||
+|CardSkeleton|card-skeleton.tsx|Skeleton animation of a card used during loading|
+|CenteredSpinner|centered-spinner.tsx|An Ant Design Spinner styled to be centered on its parent|
 
 ## [components/members](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/members)
-|Name|File|Purpose|
+|Name|File|Description|
 |---|---|---|
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
+|AllMembers|all-members.tsx|The table of all members, includes filter components|
+|MemberInsightDescription|member-insight-description.tsx|Displays a member's insight information|
+|MemberInsightForm|member-insight-form.tsx|A form for editing a member's insight information|
+|PrivateMemberDescription|member-private-description.tsx|Displays a member's private information|
+|PrivateMemberForm|member-private-form.tsx|A form for editing a member's private information|
+|PrivateMemberProfile|member-private-profile.tsx|Top level component for viewing a member's profile, includes tabs and editing|
+|PublicMemberDescription|member-public-description.tsx|Displays a member's public information|
+|PublicMemberForm|member-public-form.tsx|A form for editing a member's public information|
+|PublicMemberProfile|member-public-profile.tsx|Top level component for viewing a member's profile, only includes public description|
+|MyProfileRegister|my-profile-register.tsx|A prompt for when a registered account navigates to My Profile but they are not registered in the members table, allows them to create an entry for themselves|
+|MyProfile|my-profile.tsx|Same as Private Member Profile, but references the active account|
 
 ## [components/navbar](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/navbar)
-|Name|File|Purpose|
+|Name|File|Description|
 |---|---|---|
-||||
+|Navbar|_navbar.tsx|Top level component, containing all other navbar components|
+|AvatarMenu|avatar-menu.tsx|Displays a signed in user's initials, includes a dropdown for displaying some account info and logging out|
+|HomeLogo|home-logo.tsx|The application logo and navigation to home|
+|LanguageButton|language-button.tsx|The button to switch the preferred language between english and french|
+|LoginButton|login-button.tsx|The button to initial authentication|
+|LogoutButton|logout-button.tsx|The button to logout|
+|NavMenu|nav-menu.tsx|The menu containing links to application routes|
 
 # Styles
 
