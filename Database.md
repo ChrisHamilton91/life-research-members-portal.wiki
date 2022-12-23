@@ -109,7 +109,7 @@ END
 
 The Function can now be found under *Programmability* -> *Functions* -> *Scalar-valued Functions*.
 
-Now to add the check constraint to a table, right click and the table in design mode and select *Check Constraints*, then select *Add*.
+Now to add the check constraint to a table, right click the table in design mode and select *Check Constraints*, then select *Add*.
 
 We input the following into *Expression*
 
