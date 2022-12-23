@@ -78,6 +78,43 @@ To ensure a column contains a unique value, you can add a Unique Constraint by r
 
 In the popup, change the *Type* to *Unique Key*.
 
-Change the name to UK_this_table to indicate it is a unique constraint.
+Change *Columns* to the unique column, or to a group of columns to create a unique tuple.
 
-[[/images/ssms-uk.png|SSMS Unique Key]]
+Change the name to UK_this_table_unique_col to indicate it is a unique constraint on unique_col.
+
+[[/images/ssms-uk-1.png|SSMS Unique Key]]
+
+## Check Constraint
+
+Sometimes we want to implement checks before allowing an operation to proceed. 
+
+For example, the `keyword` table has a check to ensure there are no more than 10 entries containing the same member_id, as a member can have a maximum of 10 keywords.
+
+If we want to be able to perform a count in a check constraint, we'll need a Function.
+
+We can just make a simple SQL query to produce a function that counts the number of instances in the keyword table given a member id.
+
+We click *New Query* to open the editor, input the following, then press *Execute*:
+
+```sql
+CREATE FUNCTION has_keyword_count(@member_id int)
+RETURNS int
+AS
+BEGIN
+	DECLARE @count int;
+	SELECT @count = COUNT(member_id) FROM dbo.has_keyword WHERE has_keyword.member_id = @member_id
+	RETURN @count
+END
+```
+
+The Function can now be found under *Programmability* -> *Functions* -> *Scalar-valued Functions*.
+
+Now to add the check constraint to a table, right click and the table in design mode and select *Check Constraints*, then select *Add*.
+
+We input the following into *Expression*
+
+`has_keyword_count(member_id) <= 10`
+
+Then give it a meaningful name like `CK_has_keyword_max_10`
+
+Now the table will ensure there are no more than 10 keywords per member.
