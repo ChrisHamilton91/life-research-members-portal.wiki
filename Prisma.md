@@ -74,6 +74,14 @@ Example of registering an account using Prisma:
 
 [`src/pages/api/register-account.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/api/register-account.ts)
 ```typescript
+type RegisterAccountParams = {
+  login_email: string;
+  first_name: string;
+  last_name: string;
+  is_admin?: boolean;
+  is_member?: boolean;
+}
+
 function registerAccount(params: RegisterAccountParams) {
   return db.account.create({
     data: {
