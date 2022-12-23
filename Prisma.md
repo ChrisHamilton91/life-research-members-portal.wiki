@@ -251,7 +251,7 @@ Now the frontend can safely use this object type. Intellisense will provide auto
 
 This section describes the purpose of [`prisma/helpers.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/prisma/helpers.ts)
 
-There are many cases where we want Prisma to include many properties and relationships. If we write all of these out in every API endpoint, then refactoring the database schema in the event of a change will take a long time. This is solved by creating helper objects which list common properties and relationships we want to select or include.
+There are many cases where we want Prisma to include many properties and relationships. If we write all of these out in every API endpoint, then refactoring in the event of a database schema change will take a long time. This is solved by creating helper objects which list common properties and relationships we want to select or include.
 
 For example, to select only public data for a member, the Prisma query looks like:
 
