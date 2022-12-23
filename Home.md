@@ -10,10 +10,10 @@ Here is a list of sections in the order they are meant to be read:
 
 |Section|Description|
 |---|---|
+|[[Local Development\|Local Development]]|Instructions and recommendations on how to set up a local development environment and add features|
 |[[Database\|Database]]|A description of the existing database and how to modify it|
 |[[Prisma\|Prisma]]|A description of the Prisma ORM and how to use it|
 |[[Authentication\|Authentication]]|A description of authentication at every layer|
 |[[Backend\|Backend]]|A description of how to implement API endpoints and a list of existing endpoints|
 |[[Frontend\|Frontend]]|A description of frontend services, routing, and components|
-|[[Local Development\|Local Development]]|Instructions and recommendations on how to set up a local development environment and add features|
 |[[Deployment via Heroku\|Deployment via Heroku]]|Instructions for deploying and managing the application on Heroku|
