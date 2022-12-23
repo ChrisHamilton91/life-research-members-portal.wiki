@@ -210,7 +210,7 @@ const AllContextProviders: FC<PropsWithChildren> = [
 export default AllContextProviders;
 ```
 
-Now we just need to wrap the entire app with `AllContextProviders`, which is done in [`src/pages/_app.tsx`], the Next.js entrypoint.
+Now we just need to wrap the entire app with `AllContextProviders`, which is done in [`src/pages/_app.tsx`], [the file that renders Next.js pages](https://nextjs.org/docs/advanced-features/custom-app).
 
 ```tsx
         <AllContextProviders>
@@ -229,6 +229,45 @@ const { faculties } = useContext(FacultiesCtx);
 
 # Pages
 
-# Routes
+[Next.js Pages](https://nextjs.org/docs/basic-features/pages) are how Next.js handles routing.
+
+Routes are generated based on the *file names* within [`src/pages`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/pages). For example, `pages/register.tsx` generates a route at `<domain root>/register`. 
+
+The file name `index` will resolve to the path of the parent directory. For example, `pages/members/index.tsx` generates a route at `<domain root>/members`
+
+You can also include parameters in routes with square brackets. For example `pages/members/[id]/public` will generate a route that accepts any string in place of `[id]`, such as `<domain root>/members/123/public`.
+
+Each of these files should have a React component as their default export. When a user travels to one of these routes, that component gets rendered.
+
+Its best not to have too much logic in these files, and just use this directory to render a single component from `src/components`. Routing paths can be subject to change, and you don't want to be moving around a lot of code when that happens.
+
+For example, here's the file for a member's public profile:
+
+[`src/pages/members/[id]/public.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/members/%5Bid%5D/public.tsx)
+
+```typescript
+import { useRouter } from "next/router";
+import type { NextPage } from "next/types";
+import PublicMemberProfile from "../../../components/members/member-public-profile";
+
+const PublicMemberPage: NextPage = () => {
+  const router = useRouter();
+  const { id } = router.query;
+  if (!(typeof id === "string")) return null;
+  return <PublicMemberProfile id={parseInt(id)} />;
+};
+
+export default PublicMemberPage;
+```
+
+All we're doing is parsing the route parameter and rendering another component, passing the id through.
+
+To avoid hardcoded strings during navigation, routes for every page are stored in [`src/routing/page-routes.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/routing/page-routes.ts).
+
+Navigation can be performed using the [`Next.js Router`](https://nextjs.org/docs/api-reference/next/router)
+
+```typescript
+router.push(PageRoutes.accountProfile(id));
+```
 
 # Components
