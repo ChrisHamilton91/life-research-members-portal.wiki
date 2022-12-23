@@ -4,7 +4,7 @@ This is a web application developed for the [LIFE Research Institute](https://ww
 
 The purpose of the application is to allow both members and administrators to manage member information.
 
-This documentation provides an explanation of how the app works.
+This documentation provides an explanation of how the app works, and how to continue development.
 
 Here is a list of sections in the order they are meant to be read:
 
