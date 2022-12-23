@@ -118,3 +118,5 @@ We input the following into *Expression*
 Then give it a meaningful name like `CK_has_keyword_max_10`
 
 Now the table will ensure there are no more than 10 keywords per member.
+
+[[/images/ssms-ck.png|SSMS Check Constraint]]
