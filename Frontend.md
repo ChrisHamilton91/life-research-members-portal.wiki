@@ -210,7 +210,7 @@ const AllContextProviders: FC<PropsWithChildren> = [
 export default AllContextProviders;
 ```
 
-Now we just need to wrap the entire app with `AllContextProviders`, which is done in [`src/pages/_app.tsx`], [the file that renders Next.js pages](https://nextjs.org/docs/advanced-features/custom-app).
+Now we just need to wrap the entire app with `AllContextProviders`, which is done in [`src/pages/_app.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/_app.tsx), [the file that renders Next.js pages](https://nextjs.org/docs/advanced-features/custom-app).
 
 ```tsx
         <AllContextProviders>
@@ -270,4 +270,95 @@ Navigation can be performed using the [`Next.js Router`](https://nextjs.org/docs
 router.push(PageRoutes.accountProfile(id));
 ```
 
+# Auth Guards
+
+
 # Components
+
+[React Components](https://reactjs.org/docs/components-and-props.html) are what make up the user interface. All of the components in this application are Function Components, as opposed to Class Components.
+
+These UI components are located in [`src/components`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components).
+
+Here is a list of each component and it's purpose:
+
+## [components/](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/)
+|Name|File|Purpose|
+|---|---|---|
+|Greeting|greeting.tsx||
+|RegisterAccount|register-accont.tsx||
+
+## [components/accounts](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/accounts)
+|Name|File|Purpose|
+|---|---|---|
+|AccountProfile|account-profile.tsx||
+|AllAccounts|all-accounts.tsx||
+|DeleteAccountButton|delete-account-button||
+|DeleteMemberButton|delete-member-button.tsx||
+|GrantAdminButton|grant-admin-button.tsx||
+|RegisterMemberButton|register-member-button.tsx||
+|RemoveAdminButton|remove-admin-button.tsx||
+|UpdateEmailButton|update-email-button.tsx||
+|UpdateNameButton|update-name-button.tsx||
+
+## [components/filters](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/filters)
+|Name|File|Purpose|
+|---|---|---|
+|FacultyFilter|faculty-filter.tsx||
+|KeywordFilter|keyword-filter.tsx||
+|MemberNameFilter|member-name-filter.tsx||
+|MemberTypeFilter|member-type-filter.tsx||
+
+## [components/keywords](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/keywords)
+|Name|File|Purpose|
+|---|---|---|
+|EditKeywordModal|edit-keyword-modal.tsx||
+|KeywordPreview|keyword-preview.tsx||
+|KeywordSelector|keyword-selector.tsx||
+|KeywordTag|keyword-tag.tsx||
+|NewKeywordModal|new-keyword-modal.tsx||
+
+## [components/link](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/link)
+|Name|File|Purpose|
+|---|---|---|
+|FacultyLink|faculty-link.tsx||
+|MemberTypeLink|member-type-link.tsx||
+|SafeLink|safe-link.tsx||
+
+## [components/loading](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/loading)
+|Name|File|Purpose|
+|---|---|---|
+|CardSkeleton|||
+|CenteredSpinner|||
+
+## [components/members](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/members)
+|Name|File|Purpose|
+|---|---|---|
+||||
+||||
+||||
+||||
+||||
+||||
+||||
+||||
+||||
+||||
+||||
+
+## [components/navbar](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/components/navbar)
+|Name|File|Purpose|
+|---|---|---|
+||||
+
+# Styles
+
+This application using [SCSS](https://sass-lang.com/documentation/syntax) which is a superset of CSS, so all vanilla CSS is still valid.
+
+All SCSS files are located in [`src/styles`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/styles).
+
+Only [`src/styles/_globals.scss`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/styles/_globals.scss) is imported into the application (in [`src/pages/_app.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/_app.tsx). So when creating a new stylesheet just import the new stylesheet into `_globals.scss`.
+
+If just doing a small amount of styling somewhere specific, you can always use [React inline styling](https://reactjs.org/docs/dom-elements.html#style) instead.
+
+
+
