@@ -12,7 +12,7 @@ These relationships also exist, but the design for them is not complete.
 
 The database also contains a table named `legacy` which was used as a staging area for porting data from the other database to this one.
 
-For designing relationships [DrawSQL](https://drawsql.app/) is a good tool, although there is a limit to the number of tables you can draw in the free tier.
+For creating these diagrams, [DrawSQL](https://drawsql.app/) is a good tool, although there is a limit to the number of tables you can draw in the free tier. Drawing the diagram is very helpful when designing relationships.
 
 # Azure SQL Server
 
