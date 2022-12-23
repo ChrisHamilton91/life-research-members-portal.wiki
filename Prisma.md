@@ -1,5 +1,7 @@
 # Overview
 
+This document relates to the files in the [`prisma`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/prisma) directory, as well as functions within [`src/pages/api`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/pages/api)
+
 [Prisma](https://www.prisma.io/) is an Object Relational Mapper (ORM). It is capable of automatically reading the SQL database schema and converting it into a TypeScript schema. It also provides an interface to make type-safe database queries using TypeScript.
 
 # Generating a Schema
