@@ -68,4 +68,7 @@ On the left, select the table you want this key to link to, then the specific co
 
 On the right, leave the table as it is and just select the foreign key column.
 
-[[/images/ssms-fk.png|SSMS Foreign Key]]
+[[/images/ssms-fk-1.png|SSMS Foreign Key]]
+
+Finally, set appropriate Delete and Update rules for when the foreign key is deleted from the other table. These values will be different depending on the specific relationship.
+
