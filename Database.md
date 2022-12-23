@@ -34,6 +34,8 @@ To connect to the SQL server using SSMS, simply enter the server name, username,
 
 Once connected, expand the server -> Databases -> life-database -> Tables to see all tables in the database. 
 
+You can always execute SQL queries on the database using the *New Query* button.
+
 Right clicking on a table will allow you to edit the design, select the top 1000 rows, or edit the top 200 rows. [These numbers can be adjusted to allow you to edit larger tables](https://blog.discountasp.net/how-to-change-the-default-value-of-select-top-rows-in-sql-server-management-studio/).
 
 [[/images/ssms-right-click.png|SSMS Right Click]]
@@ -51,3 +53,19 @@ To make a column into an auto incrementing primary key, right click the column a
 Then locate *Identity Specification* -> *(Is Identity)* at the bottom of the screen and change to *Yes*.
 
 [[/images/ssms-new-table.png|SSMS New Table]]
+
+## Foreign Key
+
+To assign a column as a foreign key, right click the column and select *Relationships*.
+
+In the popup, select *Add*.
+
+Rename the constraint using the form FK_this_table_that_table to indicate the two connected tables.
+
+Click the ellipsis next to *Tables And Columns Specifications*.
+
+On the left, select the table you want this key to link to, then the specific column name.
+
+On the right, leave the table as it is and just select the foreign key column.
+
+[[/images/ssms-fk.png|SSMS Foreign Key]]
