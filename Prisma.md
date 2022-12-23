@@ -380,9 +380,9 @@ The trick is to make a second variable which we type as `CheckKeysAreValid<typeo
 
 Then we attempt to assign `myObject` to it.
 
-If there are excess properties, we will be attempting to assign an object to a string union, so we get an error.
-
 If there are no excess properties, the two variables will have the same type, so no error. That type will also be the *inferred* type of the object, so our return types will still resolve properly.
+
+If there are excess properties, we will be attempting to assign an object to a string union, so we get an error, as shown below.
 
 ```typescript
 const _selectPublicMemberInfo = {
