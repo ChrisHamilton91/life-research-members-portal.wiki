@@ -17,7 +17,7 @@ datasource db {
 }
 ```
 
-**The environment variable `DATABASE_URL` needs to be set on the production machine to the database connection string.**
+We then need to set the environment variable `DATABASE_URL` to the database connection string.
 
 In the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal) you can find the connection string under the SQL database -> connection strings -> JDBC -> JDBC (SQL authentication). Just remove the "jdbc:" prefix and insert the database password.
 
