@@ -272,6 +272,72 @@ router.push(PageRoutes.accountProfile(id));
 
 # Auth Guards
 
+Although the backend is protected against unauthorized requests, we'd prefer if unauthorized requests didn't happen at all.
+
+If a user tries to navigate to a route that is not meant for them to see, we should not load the page, and instead redirect the user or display a message.
+
+This application handles that case with a `PageAuthGuard` component.
+
+There are 4 types of authorizations defined:
+
+[`src/components/auth-guard/authorizations.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/components/auth-guard/authorizations.ts)
+```typescript
+enum Authorizations {
+  admin = "admin", // admins only
+  registered = "registered", // any registered account
+  matchAccountId = "match account id", // must have matching account id to a route
+  matchMemberId = "match member id", // must have matching member id to a route
+}
+```
+
+The component just takes what authorizations are required, and decides whether or not to render its children based on the current active user. If the user is not authorized it will display a message.
+
+[`src/components/auth-guard/page-auth-guard.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/components/auth-guard/page-auth-guard.tsx)
+```typescript
+type Props = {
+  auths: Authorizations[];
+  id?: number;
+  loadingIcon?: ReactElement;
+};
+
+const PageAuthGuard: FC<PropsWithChildren<Props>> = ({ auths, id, loadingIcon, children }) => {
+  const { localAccount, loading } = useContext(ActiveAccountCtx);
+  const { en } = useContext(LanguageCtx);
+
+  if (loading) return loadingIcon || <CenteredSpinner />;
+
+  const notAuthorized = (
+    <h1 style={{ textAlign: "center" }}>
+      {en
+        ? "You are not authorized to view this page."
+        : "Vous n'êtes pas autorisé à afficher cette page."}
+    </h1>
+  );
+
+  const c = <>{children}</>;
+
+  if (!localAccount) return notAuthorized;
+  if (auths.includes(Authorizations.registered)) return c;
+  if (auths.includes(Authorizations.admin) && localAccount.is_admin) return c;
+  if (auths.includes(Authorizations.matchAccountId) && localAccount.id === id) return c;
+  if (!localAccount.member) return notAuthorized;
+  if (auths.includes(Authorizations.matchMemberId) && localAccount.member.id === id) return c;
+  return notAuthorized;
+};
+```
+
+Here's an example of using it to stop an unauthorized user from attempting to load the accounts interface:
+
+[`src/pages/accounts/index.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/accounts/index.tsx)
+```jsx
+const AccountsPage: NextPage = () => {
+  return (
+    <PageAuthGuard auths={[Authorizations.admin]} loadingIcon={<Table loading></Table>}>
+      <AllAccounts />
+    </PageAuthGuard>
+  );
+};
+```
 
 # Components
 
