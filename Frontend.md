@@ -117,7 +117,7 @@ The syntax for using the hook is just:
 const { account, setAccount, loading, refresh } = useAccount(id);
 ```
 
-You can see this hook in use in [`src/components/accounts/account-profile.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/components/accounts/account-profile.tsx)
+You can see this hook being used in [`src/components/accounts/account-profile.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/components/accounts/account-profile.tsx)
 
 ## Service Contexts
 
