@@ -161,7 +161,7 @@ You can provide a default value instad of `null`, but there's not much point as 
 
 Then we create a provider, which is a React component that will manage the context and provide it to all of it's children.
 
-```typescript
+```jsx
 export const FacultiesCtxProvider: FC<PropsWithChildren> = ({ children }) => {
   const [faculties, setFaculties] = useState<faculty[]>([]);
   const { en } = useContext(LanguageCtx);
@@ -188,7 +188,7 @@ export const FacultiesCtxProvider: FC<PropsWithChildren> = ({ children }) => {
 
 To integrate the context into the application, we simply wrap the entire app in this component. But since there are quite a few contexts, we bundle them into a single component in [`src/services/context/_ctx-bundler.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/context/_ctx-bundler.tsx)
 
-```typescript
+```jsx
 const AllContextProviders: FC<PropsWithChildren> = [
   ActiveAccountCtxProvider,
   LanguageCtxProvider,
@@ -212,7 +212,7 @@ export default AllContextProviders;
 
 Now we just need to wrap the entire app with `AllContextProviders`, which is done in [`src/pages/_app.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/_app.tsx), [the file that renders Next.js pages](https://nextjs.org/docs/advanced-features/custom-app).
 
-```tsx
+```jsx
         <AllContextProviders>
           <Navbar />
           <div className="next-page-container">
@@ -245,7 +245,7 @@ For example, here's the file for a member's public profile:
 
 [`src/pages/members/[id]/public.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/members/%5Bid%5D/public.tsx)
 
-```typescript
+```jsx
 import { useRouter } from "next/router";
 import type { NextPage } from "next/types";
 import PublicMemberProfile from "../../../components/members/member-public-profile";
@@ -293,7 +293,7 @@ enum Authorizations {
 The component just takes what authorizations are required, and decides whether or not to render its children based on the current active user. If the user is not authorized it will display a message.
 
 [`src/components/auth-guard/page-auth-guard.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/components/auth-guard/page-auth-guard.tsx)
-```typescript
+```jsx
 type Props = {
   auths: Authorizations[];
   id?: number;
