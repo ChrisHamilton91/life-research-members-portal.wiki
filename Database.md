@@ -10,8 +10,44 @@ These relationships also exist, but the design for them is not complete.
 
 [[images/sql-schema-2.png|SQL Schema 2]]
 
+The database also contains a table named `legacy` which was used as a staging area for porting data from the other database to this one.
+
 # Azure SQL Server
 
-# Editing Database
+This application is using an SQL Server hosted by Azure. To manage the database, login to the [Azure Portal](https://azure.microsoft.com/en-us/get-started/azure-portal) and select *SQL Databases*, there you will see a list of databases you have access to. Clicking on a database will bring you to the management interface.
 
-# Legacy Schema
+Take note of the server name, something like `life-server.database.windows.net`. This will be needed to connect a management tool to the server.
+
+The database password is only visible when it is first created, however it can be reset at this interface. You can also get the connection string here, which is necessary for the app to connect.
+
+If making a new database, ensure the *Compute and Storage* setting is set to *DTU based purchasing model* -> *basic* to minimize cost.
+
+# Editing The Database (SSMS)
+
+For designing relationships [DrawSQL](https://drawsql.app/) is a good tool, although there is a limit to the number of tables you can draw in the free tier.
+
+You can edit the database using any SQL management tool, [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16) is suggested.
+
+To connect to the SQL server using SSMS, simply enter the server name, username, and password.
+
+[[/images/ssms-login.png|SSMS Login]]
+
+Once connected, expand the server -> Databases -> life-database -> Tables to see all tables in the database. 
+
+Right clicking on a table will allow you to edit the design, select the top 1000 rows, or edit the top 200 rows. [These numbers can be adjusted to allow you to edit larger tables](https://blog.discountasp.net/how-to-change-the-default-value-of-select-top-rows-in-sql-server-management-studio/).
+
+[[/images/ssms-right-click.png|SSMS Right Click]]
+
+Selecting *New Table* will bring you to the design GUI.
+
+The table's name can be changed on the far right.
+
+You can add columns and their types in the main work area.
+
+## Primary Key
+
+To make a column into an auto incrementing primary key, right click the column and select *Set Primary Key*.
+
+Then locate *Identity Specification* -> *(Is Identity)* at the bottom of the screen and change to *Yes*.
+
+[[/images/ssms-new-table.png|SSMS New Table]]
