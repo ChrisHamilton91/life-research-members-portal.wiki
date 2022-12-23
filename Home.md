@@ -10,8 +10,10 @@ Here is a list of sections and their description:
 
 |Section|Description|
 |---|---|
-|[[Authentication|Authentication]]||
-|||
+|[[Authentication\|Authentication]]||
+|[[Backend\|Backend]]||
+|[[Database\|Database]]||
+|[[Deployment via Heroku\|Deployment via Heroku]]||
 |||
 |||
 |||
