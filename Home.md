@@ -6,4 +6,4 @@ The purpose of the application is to allow both members and administrators to ma
 
 This documentation provides an explanation of how the app works.
 
--[[Authentication|Authentication]]
+- [[Authentication|Authentication]]
