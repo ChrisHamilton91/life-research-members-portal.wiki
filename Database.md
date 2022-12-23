@@ -68,7 +68,16 @@ On the left, select the table you want this key to link to, then the specific co
 
 On the right, leave the table as it is and just select the foreign key column.
 
-[[/images/ssms-fk-1.png|SSMS Foreign Key]]
-
 Finally, set appropriate Delete and Update rules for when the foreign key is deleted from the other table. These values will be different depending on the specific relationship.
 
+[[/images/ssms-fk-1.png|SSMS Foreign Key]]
+
+## Unique Key
+
+To ensure a column contains a unique value, you can add a Unique Constraint by right clicking a column and selecting *Indexes / Keys*.
+
+In the popup, change the *Type* to *Unique Key*.
+
+Change the name to UK_this_table to indicate it is a unique constraint.
+
+[[/images/ssms-uk.png|SSMS Unique Key]]
