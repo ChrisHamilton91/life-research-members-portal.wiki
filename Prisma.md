@@ -227,9 +227,9 @@ We export the type so the frontend can import it.
 
 # Date Type Caveat
 
-There is one caveat: the `Date` type is converted to a `string` when sent from backend to frontend. This is because Prisma implicitly converts the `Date` SQL type to a JavaScript `Date` object 👎. Then the data is stringified to be sent over an HTTP response, which converts the Date object to an ISO string like "2022-12-22T00:00:00.000Z".
+There is one caveat: the `Date` type is converted to a `string` when sent from backend to frontend. This is because Prisma implicitly converts the `Date` SQL type to a JavaScript `Date` object 👎. Then the data is stringified to be sent to the frontend via an HTTP response, which converts the Date object to an ISO string like "2022-12-22T00:00:00.000Z".
 
-So we have a mismatch between the type we defined and what the frontend actually gets. There are 2 options to handle this:
+So we have a mismatch between the type we get from Prisma and the type the frontend gets. There are 2 options to handle this:
 1. Convert every date string to a `Date` object when received in the frontend.
 2. Modify the return type to change all `Date` types to `string`.
 
