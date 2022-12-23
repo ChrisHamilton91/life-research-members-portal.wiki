@@ -6,14 +6,14 @@ The purpose of the application is to allow both members and administrators to ma
 
 This documentation provides an explanation of how the app works.
 
-Here is a list of sections and their description:
+Here is a list of sections in the order they are meant to be read:
 
 |Section|Description|
 |---|---|
-|[[Authentication\|Authentication]]||
-|[[Backend\|Backend]]||
-|[[Database\|Database]]||
-|[[Deployment via Heroku\|Deployment via Heroku]]||
-|||
-|||
-|||
+|[[Database\|Database]]|A description of the existing database and how to modify it|
+|[[Authentication\|Authentication]]|A description of authentication at every layer|
+|[[Prisma\|Prisma]]|A description of the Prisma ORM and how to use it|
+|[[Backend\|Backend]]|A description of how to implement API endpoints and a list of existing endpoints|
+|[[Frontend\|Frontend]]|A description of frontend services, routing, and components|
+|[[Local Development\|Local Development]]|Instructions and recommendations on how to set up a local development environment and add features|
+|[[Deployment via Heroku\|Deployment via Heroku]]|Instructions for deploying and managing the application on Heroku|
