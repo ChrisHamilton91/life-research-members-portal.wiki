@@ -1,5 +1,7 @@
 # Overview
 
+This document relates to the files [`auth-config.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/auth-config.ts), [`src/utils/api/get-account-from-request.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/utils/api/get-account-from-request.ts), and [`src/services/headers/get-access-token.ts`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/services/headers/get-access-token.ts).
+
 This application supports signing in using a **Microsoft Account only**. This means users need to [Register a Microsoft Account](https://login.live.com/) if they do not have one.
 
 To register a new user, the **primary email** of the microsoft account must be added to the database.
