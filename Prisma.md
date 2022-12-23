@@ -353,9 +353,16 @@ function getPublicMemberInfo(id: number) {
 }
 ```
 
-This is because Prisma relies on the exact values of the key-value pairs within the object to calculate the return type. So we need to let Typescript *infer* the type when we create the object.
+This is because Prisma relies on the exact values of the key-value pairs within the object to calculate the return type. So we need to let Typescript *infer* the type when we create the object. But excess properties in this object will not be caught and will cause a runtime error.
 
-To try to avoid runtime errors from excess properties, we create an extra check for TypeScript to perform. This utility type was modified from [this stackoverflow answer](https://stackoverflow.com/a/54775885/12914833)
+```typescript
+const selectPublicMemberInfo = {
+  id: true,
+  foo: 'bar', // 💥 Runtime error
+} as const;
+```
+
+To avoid this, we create an extra check for TypeScript to perform. This utility type was modified from [this stackoverflow answer](https://stackoverflow.com/a/54775885/12914833)
 
 ```typescript
 type CheckKeysAreValid<T, ValidProps> = Exclude<keyof T, keyof ValidProps> extends never
