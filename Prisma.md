@@ -95,7 +95,7 @@ function registerAccount(params: RegisterAccountParams) {
 }
 ```
 
-This function creates an `account` entry in the `account` table and returns the new entry. 
+This function creates an entry in the `account` table and returns the new entry. 
 
 Notice how we can also create an entry in the `member` table. Prisma knows `member` has a foreign key pointing to an `account` id so it allows this operation, populating the foreign key with the new id that was just created.
 
