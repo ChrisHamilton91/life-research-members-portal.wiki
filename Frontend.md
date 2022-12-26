@@ -429,7 +429,7 @@ This application using [SCSS](https://sass-lang.com/documentation/syntax) which 
 
 All SCSS files are located in [`src/styles`](https://github.com/ChrisHamilton91/life-research-members-portal/tree/main/src/styles).
 
-Only [`src/styles/_globals.scss`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/styles/_globals.scss) is imported into the application (in [`src/pages/_app.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/_app.tsx). So when creating a new stylesheet just import the new stylesheet into `_globals.scss`.
+Only [`src/styles/_globals.scss`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/styles/_globals.scss) is imported into the application (in [`src/pages/_app.tsx`](https://github.com/ChrisHamilton91/life-research-members-portal/blob/main/src/pages/_app.tsx). So when creating a new stylesheet just import it into `_globals.scss`.
 
 If just doing a small amount of styling somewhere specific, you can always use [React inline styling](https://reactjs.org/docs/dom-elements.html#style) instead.
 
