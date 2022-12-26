@@ -154,7 +154,7 @@ Here is what the returned object looks like:
       last_active: null,
       faculty: { id: 3, name_en: 'Fac. Engineering', name_fr: 'Fac. Génie' },
       member_type: { id: 7, name_en: 'Undergrad', name_fr: 'Undergrad' },
-      current_partnership: [],
+      partnership_member_org: [],
       current_promotion_strategy: [],
       desired_partnership: null,
       desired_promotion_strategy: [],
@@ -195,7 +195,7 @@ We see something like:
 ```typescript
 (account & {
     member: (member & {
-        current_partnership: (current_partnership & {
+        partnership_member_org: (partnership_member_org & {
             organization: organization;
         })[];
         current_promotion_strategy: (current_promotion_strategy & {
@@ -285,7 +285,7 @@ function getPublicMemberInfo(id: number) {
 We can extract the `select` object to cut down on refactoring work:
 
 ```typescript
-const selectPublicMemberInfo = {
+export const selectPublicMemberInfo = {
   id: true,
   account: { select: { first_name: true, last_name: true } },
   is_active: true,
@@ -304,6 +304,14 @@ const selectPublicMemberInfo = {
   member_type: true,
   has_keyword: { select: { keyword: true } },
 } as const;
+```
+```typescript
+function getPublicMemberInfo(id: number) {
+  return db.member.findUnique({
+    where: { id },
+    select: selectPublicMemberInfo 
+  });
+}
 ```
 
 But we lose something important by doing this: [Excess Property Checking](https://dev.to/this-is-learning/understanding-excess-property-checking-in-typescript-ook)
@@ -329,11 +337,11 @@ This is an important catch since **excess properties result in Prisma runtime er
 
 But excess property checking is only done when the object is first instantiated. 
 
-We can achieve the type check by typing the object correctly: 
+We can achieve the type check by typing the object on instantiation: 
 ```typescript
 const selectPublicMemberInfo: Prisma.memberSelect = {
   id: true,
-  foo: 'bar', // Error 😃 
+  foo: 'bar', // Compile error 😃 
 } as const;
 ```
 
@@ -356,10 +364,18 @@ function getPublicMemberInfo(id: number) {
 This is because Prisma relies on the exact values of the key-value pairs within the object to calculate the return type. So we need to let Typescript *infer* the type when we create the object. But excess properties in this object will not be caught and will cause a runtime error.
 
 ```typescript
-const selectPublicMemberInfo = {
+export const selectPublicMemberInfo = {
   id: true,
-  foo: 'bar', // 💥 Runtime error
+  foo: 'bar', // 😡 No compile error
 } as const;
+```
+```typescript
+function getPublicMemberInfo(id: number) {
+  return db.member.findUnique({
+    where: { id },
+    select: selectPublicMemberInfo // 💥 Runtime error
+  });
+}
 ```
 
 To avoid this, we create an extra check for TypeScript to perform. This utility type was modified from [this stackoverflow answer](https://stackoverflow.com/a/54775885/12914833)
@@ -374,11 +390,11 @@ What this type does is check if `T` has any excess properties compared to `Valid
 
 If there are no excess properties, resolve to `T`.
 
-Else resolve to the string "Invalid Keys" Union { All Invalid Keys }. This is so the error message makes some sense.
+Else resolve to the string "Invalid Keys" Union with { All Invalid Keys }. This is so the error message makes some sense.
 
-The trick is to make a second variable which we type as `CheckKeysAreValid<typeof myObject, ValidProps>`.
+The trick is to make a second variable, which we type as `CheckKeysAreValid<typeof helperObject, ValidProps>`.
 
-Then we attempt to assign `myObject` to it.
+Then we attempt to assign `helperObject` to it.
 
 If there are no excess properties, the two variables will have the same type, so no error. That type will also be the *inferred* type of the object, so our return types will still resolve properly.
 
