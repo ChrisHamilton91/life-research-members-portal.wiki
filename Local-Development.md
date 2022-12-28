@@ -1,6 +1,7 @@
 # Requirements
 
 - [Node.js](https://nodejs.org) (includes node package manager)
+- Any web browser
 
 # Recommended Environment
 
