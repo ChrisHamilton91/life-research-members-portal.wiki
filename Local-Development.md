@@ -1,3 +1,7 @@
+# Requirements
+
+- [Node.js](https://nodejs.org) (includes node package manager)
+
 # Recommended Environment
 
 [VS Code](https://code.visualstudio.com/) with the following extensions:
